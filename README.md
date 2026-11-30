@@ -7,6 +7,8 @@
 - **入院常用 & 藥物濃度監測（TDM）**：VRE swab、血糖 `[$]`、血氧、CBC/DC 注意事項；Cyclosporin A、Tacrolimus、Methotrexate、自費 Antifungal level（`000R5042`）開立途徑與規則
 - **Ribavirin for RSV**：互動式劑量計算機與 UCSF IDMP 非透析／間歇性透析／連續性透析對照表
 - **CRBSI & Lock therapy**：整合常用 Antibiotic Lock 泡法（8 種常用抗生素 ALT 稀釋泡法，血液科因血小板低均不加 Heparin）與臺大醫院感染科、藥劑部 ALT 使用建議（文件編號 15660-2-000004），含定義與移除導管時機、體積與操作注意事項、CRI 評估流程圖（含 *Enterococcus* spp.）、表一濃度建議、附件一泡製步驟、感控雜誌（2013;23:88-94）、UpToDate 對照表與 13 篇參考文獻
+- **血液腫瘤感染指引（ID）**：整理自《Infections in patients with hematologic malignancy》（ID Fellow 謝仁哲），涵蓋免疫缺陷與 HSCT 感染時序、疑似感染 5 步驟與 Work-up（Multiplex PCR、mNGS、GM、CRE/CRPA/Candida 藥敏開立）、細菌／Candida／Mold 治療對照，以及 Stewardship 與照會 ID 重點
+- **多選章節切換**：頂部標籤列支援「開啟/關閉全部」與多選獨立開關各章節
 
 ## 線上網址
 - 網頁：https://lichiahans.github.io/hema-ward-orders/

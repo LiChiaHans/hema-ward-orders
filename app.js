@@ -267,6 +267,7 @@
         rows.forEach((el) => el.classList.remove("search-hidden"));
         summary.classList.add("hidden");
         renderCommonOrders();
+        if (window._syncSectionVisibility) window._syncSectionVisibility();
         return;
       }
 
@@ -278,6 +279,13 @@
         el.classList.toggle("search-hidden", !hit);
         if (hit) matches++;
       });
+
+      document.querySelectorAll(".content-section").forEach((sec) => {
+        const hasHit = sec.querySelector(".searchable-row:not(.search-hidden), .searchable-item:not(.search-hidden)");
+        sec.classList.toggle("hidden", !hasHit);
+      });
+      const allClosedEl = document.getElementById("all-closed-state");
+      if (allClosedEl) allClosedEl.classList.add("hidden");
 
       termDisplay.textContent = input.value.trim();
       countEl.textContent = matches;
@@ -319,47 +327,91 @@
     });
   }
 
-  // Tabs for ALT reference tables
+  // Scoped Tabs for each table-card
   function setupTabs() {
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".tab-panel");
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        tabBtns.forEach((b) => {
-          const isActive = b === btn;
-          b.classList.toggle("active", isActive);
-          b.setAttribute("aria-selected", String(isActive));
+    document.querySelectorAll(".table-card").forEach((card) => {
+      const tabBtns = card.querySelectorAll(".tabs-bar .tab-btn");
+      const panels = card.querySelectorAll(".tab-panel");
+      if (!tabBtns.length) return;
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-selected", String(isActive));
+          });
+          panels.forEach((p) => p.classList.toggle("active", p.id === target));
         });
-        panels.forEach((p) => p.classList.toggle("active", p.id === target));
       });
     });
   }
 
-  // Nav pill scrollspy
-  function setupScrollSpy() {
-    const pills = document.querySelectorAll(".nav-pill");
-    const sections = Array.from(pills).map((p) => document.getElementById(p.dataset.target)).filter(Boolean);
+  // Multi-select section toggles + "開啟/關閉全部"
+  function setupSectionToggles() {
+    const masterBtn = document.getElementById("toggle-all-sections");
+    const reopenBtn = document.getElementById("reopen-all-btn");
+    const allClosedEl = document.getElementById("all-closed-state");
+    const pills = Array.from(document.querySelectorAll(".nav-pill[data-target]"));
+
+    const openSet = new Set(pills.map((p) => p.dataset.target));
+
+    function sync() {
+      const searchInput = document.getElementById("search-input");
+      const searching = searchInput && searchInput.value.trim().length > 0;
+
+      pills.forEach((p) => {
+        const isOpen = openSet.has(p.dataset.target);
+        p.classList.toggle("active", isOpen);
+        p.setAttribute("aria-pressed", String(isOpen));
+        if (!searching) {
+          const sec = document.getElementById(p.dataset.target);
+          if (sec) sec.classList.toggle("hidden", !isOpen);
+        }
+      });
+
+      const allOpen = openSet.size === pills.length;
+      if (masterBtn) {
+        masterBtn.classList.toggle("active", allOpen);
+        masterBtn.setAttribute("aria-pressed", String(allOpen));
+      }
+      if (allClosedEl && !searching) {
+        allClosedEl.classList.toggle("hidden", openSet.size > 0);
+      }
+    }
+
+    window._syncSectionVisibility = sync;
 
     pills.forEach((p) => {
       p.addEventListener("click", () => {
-        pills.forEach((x) => x.classList.toggle("active", x === p));
+        const id = p.dataset.target;
+        if (openSet.has(id)) {
+          openSet.delete(id);
+        } else {
+          openSet.add(id);
+        }
+        sync();
       });
     });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            pills.forEach((p) => p.classList.toggle("active", p.dataset.target === id));
-          }
-        });
-      },
-      { rootMargin: "-25% 0px -65% 0px" }
-    );
+    function toggleAll() {
+      if (openSet.size === pills.length) {
+        openSet.clear();
+      } else {
+        pills.forEach((p) => openSet.add(p.dataset.target));
+      }
+      sync();
+    }
 
-    sections.forEach((s) => observer.observe(s));
+    if (masterBtn) masterBtn.addEventListener("click", toggleAll);
+    if (reopenBtn) {
+      reopenBtn.addEventListener("click", () => {
+        pills.forEach((p) => openSet.add(p.dataset.target));
+        sync();
+      });
+    }
+
+    sync();
   }
 
   // Theme Toggle
@@ -386,6 +438,6 @@
   setupCommonFilter();
   setupSearch();
   setupTabs();
-  setupScrollSpy();
+  setupSectionToggles();
   setupTheme();
 })();

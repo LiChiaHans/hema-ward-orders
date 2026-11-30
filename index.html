@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261126" />
+  <link rel="stylesheet" href="styles.css?v=20261130" />
 </head>
 <body>
   <header class="site-header">
@@ -67,18 +67,25 @@
     </div>
   </header>
 
-  <nav class="section-nav" aria-label="快速章節導覽">
+  <nav class="section-nav" aria-label="章節顯示切換">
     <div class="container nav-pills" id="nav-pills">
-      <a class="nav-pill active" href="#sec-common" data-target="sec-common">常用處方</a>
-      <a class="nav-pill" href="#sec-nv" data-target="sec-nv">突破性止吐</a>
-      <a class="nav-pill" href="#sec-admission" data-target="sec-admission">入院常用 &amp; TDM</a>
-      <a class="nav-pill" href="#sec-ribavirin" data-target="sec-ribavirin">Ribavirin (RSV)</a>
-      <a class="nav-pill" href="#sec-cri" data-target="sec-cri">CRBSI &amp; Lock therapy</a>
-      <a class="nav-pill" href="#sec-templates" data-target="sec-templates">Posaconazole照會 &amp; 診斷書模板</a>
+      <button id="toggle-all-sections" class="nav-pill nav-pill-master active" type="button" aria-pressed="true">開啟/關閉全部</button>
+      <button class="nav-pill active" data-target="sec-common" type="button" aria-pressed="true">常用處方</button>
+      <button class="nav-pill active" data-target="sec-nv" type="button" aria-pressed="true">突破性止吐</button>
+      <button class="nav-pill active" data-target="sec-admission" type="button" aria-pressed="true">入院常用 &amp; TDM</button>
+      <button class="nav-pill active" data-target="sec-ribavirin" type="button" aria-pressed="true">Ribavirin (RSV)</button>
+      <button class="nav-pill active" data-target="sec-cri" type="button" aria-pressed="true">CRBSI &amp; Lock therapy</button>
+      <button class="nav-pill active" data-target="sec-templates" type="button" aria-pressed="true">Posaconazole照會 &amp; 診斷書模板</button>
+      <button class="nav-pill active" data-target="sec-id-guide" type="button" aria-pressed="true">血液腫瘤感染指引 (ID)</button>
     </div>
   </nav>
 
   <main class="container main-content">
+    <div id="all-closed-state" class="empty-sections-state hidden">
+      <span>目前所有章節皆已關閉，請點選上方標籤開啟所需內容。</span>
+      <button id="reopen-all-btn" class="btn-link" type="button">開啟全部章節</button>
+    </div>
+
     <div id="search-summary" class="search-summary hidden">
       <span>搜尋「<strong id="search-term-display"></strong>」：找到 <strong id="search-count">0</strong> 筆相關項目</span>
       <button id="reset-search-btn" class="btn-link" type="button">顯示全部</button>
@@ -711,6 +718,568 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
         </div>
       </div>
     </section>
+
+    <!-- 7. 血液腫瘤感染指引 (ID) -->
+    <section class="content-section" id="sec-id-guide">
+      <div class="section-header">
+        <div>
+          <h2>血液腫瘤感染指引（Infections in Hematologic Malignancy）</h2>
+          <p>整理自 ID Fellow 謝仁哲醫師簡報：宿主免疫缺陷、疑似感染 Work-up、細菌／黴菌治療與照會 ID 原則</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="tabs-bar" role="tablist" aria-label="血液腫瘤感染指引分頁">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-id-overview" type="button">
+            1. 免疫缺陷與 HSCT 時序
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-id-workup" type="button">
+            2. 疑似感染處置 &amp; Work-up
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-id-pathogens" type="button">
+            3. 細菌 / Candida / Mold 治療
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-id-stewardship" type="button">
+            4. Stewardship &amp; 照會 ID
+          </button>
+        </div>
+
+        <!-- Tab 1: Part 1 Overview -->
+        <div class="tab-panel active" id="tab-id-overview">
+          <div class="id-tab-inner">
+            <h3 class="id-subhead">思考感染的四個核心面向（Host · Pathogen · Focus · Antibiotic）</h3>
+            <div class="id-grid-4">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Host（宿主）</div>
+                <ul class="guideline-list">
+                  <li><strong>General：</strong>TOCC、感染途徑</li>
+                  <li><strong>Immunocompromised：</strong>疾病狀態、近期治療、副作用、治療目標</li>
+                </ul>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Pathogen（致病菌）</div>
+                <ul class="guideline-list">
+                  <li>回顧 <strong>12 個月內培養結果</strong></li>
+                  <li>評估 MDRO 風險：MRSA / VRE / CRE / CRAB / CRPA</li>
+                </ul>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Focus（感染源）</div>
+                <ul class="guideline-list">
+                  <li>Bacteremia / CRBSI、上／下呼吸道</li>
+                  <li>IAI、UTI、SSTI、CNS</li>
+                </ul>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Antibiotic（抗生素）</div>
+                <ul class="guideline-list">
+                  <li>結合 Host + Pathogen + Focus 決定經驗性用藥與療程</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">六大免疫機轉、對應致病菌與常見血液相關疾病／治療</h3>
+            <div class="table-wrap">
+              <table class="clinical-table compact">
+                <thead>
+                  <tr>
+                    <th style="width: 18%">免疫機轉</th>
+                    <th style="width: 24%">主要防禦功能</th>
+                    <th style="width: 30%">常見標的致病菌</th>
+                    <th style="width: 28%">相關血液疾病／治療</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Barrier<br /><span class="muted-note">(Skin / Mucosa)</span></td>
+                    <td>阻擋病原體入侵</td>
+                    <td>Viridans <em>Streptococci</em>, GNB, <em>Candida</em></td>
+                    <td>高劑量化療（Mucositis）、GVHD</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Phagocytes<br /><span class="muted-note">(Neutrophils)</span></td>
+                    <td>快速吞噬與殺菌</td>
+                    <td>GNB (<em>E. coli, Klebsiella, Pseudomonas</em>), GP (CoNS, <em>S. aureus</em>, Viridans strep), <em>Candida</em>, <em>Aspergillus</em>, Mold</td>
+                    <td>化療後嗜中性球低下、Acute leukemia、MDS、Pre-engraftment HSCT</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Macrophages / Monocytes</td>
+                    <td>吞噬、抗原呈現 (APC)、細胞激素釋放</td>
+                    <td>GNB, GP, <em>Candida</em>, <em>Aspergillus</em>, Mold</td>
+                    <td>化療、Acute leukemia、MDS、Pre-engraftment HSCT</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Complement<br /><span class="muted-note">(補體)</span></td>
+                    <td>調理作用 (Opsonization)、趨化、直接溶菌</td>
+                    <td>莢膜菌：<em>S. pneumoniae</em>, <em>H. influenzae</em>, <em>N. meningitidis</em></td>
+                    <td>脾臟切除 (Splenectomy)、功能性無脾</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Cellular<br /><span class="muted-note">(T cells / 細胞免疫)</span></td>
+                    <td>細胞毒性、巨噬細胞活化、細胞激素調控 (TH1, CD8, TH17)</td>
+                    <td>CMV, HSV, VZV, EBV, BK virus, PJP, <em>Cryptococcus</em>, Endemic fungi, <em>Listeria</em>, <em>Nocardia</em>, NTM, TB, <em>Toxoplasma</em>, <em>Salmonella</em>, <em>Strongyloides</em></td>
+                    <td>類固醇、Calcineurin inhibitors、Post-HSCT、CAR-T、GVHD、HIV/HTLV</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Humoral<br /><span class="muted-note">(B cells / 體液免疫)</span></td>
+                    <td>抗體 (IgG/IgM)、記憶 B 細胞</td>
+                    <td>莢膜菌：<em>S. pneumoniae</em>, <em>H. influenzae</em>, <em>N. meningitidis</em>（另含 <em>E. coli</em>, VZV, enterovirus 等）</td>
+                    <td>Anti-CD20 (Rituximab/Obinutuzumab)、Anti-BCMA、BTK inhibitors、Multiple myeloma、CLL</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">異體造血幹細胞移植（Allogeneic HSCT）感染時序</h3>
+            <div class="table-wrap">
+              <table class="clinical-table compact">
+                <thead>
+                  <tr>
+                    <th style="width: 16%">類別</th>
+                    <th style="width: 28%">Days 0–30<br /><span class="muted-note">Mucositis · 器官功能異常 · Neutropenia</span></th>
+                    <th style="width: 28%">Days 30–90<br /><span class="muted-note">Acute GVHD · ↓ 細胞免疫</span></th>
+                    <th style="width: 28%">&gt; 90 Days<br /><span class="muted-note">Chronic GVHD · ↓ 細胞與體液免疫</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Viral</td>
+                    <td>HSV*、呼吸道／腸道病毒、BK virus（另 Engraftment 期注意 RSV）</td>
+                    <td>CMV*、HHV-6 &amp; 7、EBV-related lymphoma、呼吸道／腸道病毒、BK virus</td>
+                    <td>VZV*、JC virus、CMV*、EBV-related lymphoma、呼吸道／腸道病毒</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Bacterial</td>
+                    <td colspan="2">Gram (+) cocci (<em>Staph.</em>, <em>Strep. viridans</em>)、GNRs (Enterobacteriaceae, <em>Pseudomonas</em>, <em>Legionella</em>, <em>S. maltophilia</em>)、<em>C. difficile</em></td>
+                    <td>莢膜菌 (<em>S. pneumoniae</em>, <em>S. aureus</em>)</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Fungal</td>
+                    <td colspan="2"><em>Candida</em> spp.（黏膜／導管）、<em>Aspergillus</em> spp.（呼吸道）</td>
+                    <td><em>Aspergillus</em> spp.、<em>P. jirovecii</em></td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Parasitic</td>
+                    <td>—</td>
+                    <td><em>T. gondii</em>, <em>P. jirovecii</em>, <em>S. stercoralis</em></td>
+                    <td><em>T. gondii</em>, <em>P. jirovecii</em></td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Regimen / Immune</td>
+                    <td>Pancytopenia、Mucositis、Hemorrhagic cystitis、VOD、Acute GVHD</td>
+                    <td>IPS / 間質性肺炎、Acute GVHD</td>
+                    <td>Chronic GVHD、次發性惡性腫瘤、內分泌／骨壞死</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Part 2 Work-up -->
+        <div class="tab-panel" id="tab-id-workup">
+          <div class="id-tab-inner">
+            <div class="alert-banner alert-danger" style="margin-bottom: 16px;">
+              <div class="alert-icon" aria-hidden="true">⚠</div>
+              <div>
+                <strong>Cultures first — but never delay antibiotics in an unstable patient!</strong>
+                <p>懷疑感染 5 步驟：<strong>1. 評估嚴重度</strong> (BP / O₂ / 意識 / Lactate) → <strong>2. 抽血培</strong> (Peripheral + CVC) → <strong>3. 經驗性抗生素</strong> (勿等 CT 或培養報告) → <strong>4. 尋找感染源</strong> (Lung / Line / Gut / Skin / Perineum) → <strong>5. 檢視過去微生物史</strong> (MDRO + 近期抗生素)。</p>
+              </div>
+            </div>
+
+            <h3 class="id-subhead">各部位常見感染源與可能致病菌</h3>
+            <div class="id-grid-3">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Skin（皮膚）</div>
+                <p><em>S. aureus</em>, Strep, GNB, <em>Candida</em>, Fungi/IFI, HSV, VZV（注意 Cellulitis, Septic emboli）</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Chest（肺部）</div>
+                <p>GNB, GPC, Atypical, <em>Aspergillus</em>, Mold, Endemic fungi, Virus, TB, NTM, CMV, PJP</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">GI（腸胃道）</div>
+                <p><em>Candida</em>, <em>Clostridium</em> (<em>C. difficile</em>), <em>Salmonella</em>, <em>Campylobacter</em>, Norovirus, NTM, <em>Listeria</em>（Enterocolitis）</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Perineum（會陰／肛周）</div>
+                <p>GNB, Anaerobes, <em>Candida</em>, HSV（Perianal abscess / fistula）</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Sinus（鼻竇／口腔）</div>
+                <p>Strep, <em>S. aureus</em>, GNB, <em>Aspergillus</em>, Mold（Sinus / Palate necrotic lesion）</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">CNS（中樞神經）</div>
+                <p><em>Listeria</em>, <em>Cryptococcus</em>, <em>Toxoplasma</em>, <em>Nocardia</em>, HSV, VZV, JC, TB, CMV, Bacteria</p>
+              </div>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">常規與快速診斷工具（Work-up）</h3>
+            <div class="id-grid-2">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">常規培養與發炎指標</div>
+                <ul class="guideline-list">
+                  <li><strong>基本套組：</strong>Blood culture ×2、Urine culture、Urinalysis、Sputum culture、CXR、CRP。</li>
+                  <li><strong>Routine Culture 時程：</strong>Enrichment (13 hrs) → Microscopy (+5 mins) → Isolation/Subculture (37 hrs) → MS 鑑定 (+30 mins) → 藥敏結果 (<strong>53 hrs</strong>)。</li>
+                  <li><strong>特定風險加開：</strong>Fungus culture、<em>Aspergillus</em> Ag、Cryptococcal Ag、AFS + Mycobacterium culture + TB PCR、EBV / CMV、組織切片送 Bacteria/Fungus/Mycobacterium/TB PCR/Pathology。</li>
+                </ul>
+              </div>
+
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">藥敏加開提醒 &amp; mNGS</div>
+                <ul class="guideline-list">
+                  <li><strong>看到 CRE / CRPA 請盡快開立（3 日內）：</strong>Bacteriology → Susceptibility Test → <code>13023CSP</code>（Zavicefta / Zerbaxa / Cefiderocol / Recarbrio）或 <code>13023CZP</code> MIC E-Test（Vancomycin / Penicillin / Emblaveo），否則菌株被丟掉就驗不了！</li>
+                  <li><strong>確定長 <em>Candida</em> 後：</strong>Mycology → Susceptibility Test → <code>Anti fungal susceptibility</code>（會同時產生五個醫令，不可刪除任何一項）。</li>
+                  <li><strong>mNGS：</strong>檢體送檢條件嚴苛，<strong>要送 mNGS 務必先跟 ID 說</strong>。</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">Multiplex PCR 覆蓋範圍與「未涵蓋的重要菌種」</h3>
+            <div class="table-wrap">
+              <table class="clinical-table compact">
+                <thead>
+                  <tr>
+                    <th>Panel</th>
+                    <th>Spectrum</th>
+                    <th>代表菌種</th>
+                    <th>臨床重要但「未涵蓋」</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Pneumonia</td>
+                    <td>15 Bacteria, 3 Atypical, 8 Viruses, 7 Resistance genes</td>
+                    <td>MRSA, <em>S. pneumoniae</em>, <em>Legionella</em></td>
+                    <td><strong>TB、<em>Stenotrophomonas maltophilia</em>、<em>Elizabethkingia</em> spp.</strong></td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">CNS</td>
+                    <td>6 Bacteria, 7 Viruses, 1 Fungus</td>
+                    <td><em>Cryptococcus</em>, <em>S. pneumoniae</em></td>
+                    <td><strong><em>Klebsiella pneumoniae</em>、TB、Japanese encephalitis</strong></td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">GI</td>
+                    <td>13 Bacteria, 2 Toxins, 5 Viruses, 4 Parasites</td>
+                    <td><em>Entamoeba histolytica</em>, <em>Salmonella</em>, Norovirus</td>
+                    <td>—</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Blood<br /><span class="muted-note">(僅限血培陽性)</span></td>
+                    <td>23 Bacteria, 7 Fungi, 9 Resistance genes</td>
+                    <td><em>K. pneumoniae</em>, MRSA, ESBL gene, <em>C. albicans</em></td>
+                    <td>Numerous（仍須配合傳統培養與藥敏）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">Galactomannan (GM) Antigen 判讀重點</h3>
+            <div class="id-grid-2">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">特性與判讀切點</div>
+                <ul class="guideline-list">
+                  <li>偵測極限：<strong>1 ng/L</strong>；由肝臟代謝、腎臟清除與嗜中性球吞噬。</li>
+                  <li><strong>比臨床表現早 5–8 天</strong>出現（限 neutropenic 病人，使用類固醇或 anti-mold 預防者不適用）。</li>
+                  <li><strong>EORTC/MSG：</strong>GM<sub>serum</sub> <strong>≥ 1.0</strong>、GM<sub>BAL</sub> <strong>≥ 1.0</strong>。</li>
+                  <li><strong>FUNDICU / IAPA / CAPA：</strong>GM<sub>serum</sub> <strong>≥ 0.5</strong>、GM<sub>BAL</sub> <strong>≥ 1.0</strong>。</li>
+                </ul>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">偽陽性（False Positive）原因</div>
+                <ul class="guideline-list">
+                  <li>使用 <strong>Penicillin 類</strong>抗生素</li>
+                  <li><strong>TPN</strong>、<strong>IVIG</strong></li>
+                  <li>交叉反應：<em>Histoplasma</em>、<em>Fusarium</em>、<em>Penicillium</em> 等</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Part 3 Pathogens -->
+        <div class="tab-panel" id="tab-pathogens">
+          <div class="id-tab-inner">
+            <h3 class="id-subhead">Bacteria：3GCR Enterobacterales（ESBL vs AmpC）</h3>
+            <div class="table-wrap">
+              <table class="clinical-table compact">
+                <thead>
+                  <tr>
+                    <th style="width: 22%">比較項目</th>
+                    <th style="width: 39%">ESBL（Ambler Class A / D）</th>
+                    <th style="width: 39%">AmpC（Ambler Class C）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">常見變異</td>
+                    <td><em>CTX-M, SHV, TEM, OXA</em> 等</td>
+                    <td><em>CMY, DHA, ACT</em></td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">水解活性</td>
+                    <td>1,2,3GC：Yes ｜ <strong>Cephamycin：No</strong> ｜ <strong>Cefepime：Yes</strong></td>
+                    <td>1,2,3GC：Yes ｜ <strong>Cephamycin：Yes</strong> ｜ <strong>Cefepime：No</strong></td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Clavulanate 抑制</td>
+                    <td>(Yes)</td>
+                    <td>No</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">常見菌種</td>
+                    <td><em>Proteus</em>, <em>E. coli</em>, <em>Klebsiella</em> spp.</td>
+                    <td><strong>Inducible AmpC：</strong><em>Enterobacter cloacae</em> complex、<em>Citrobacter freundii</em>、<em>Klebsiella aerogenes</em>（另含 <em>Serratia</em>）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">Bacteria：CRE / DTRPA / CRAB 藥物抗菌圖譜</h3>
+            <div class="table-wrap">
+              <table class="clinical-table compact spectrum-table">
+                <thead>
+                  <tr>
+                    <th>現有藥品</th>
+                    <th>DTRPA</th>
+                    <th>ESBL</th>
+                    <th>KPC (Class A)</th>
+                    <th>AmpC (Class C)</th>
+                    <th>MBL (Class B)</th>
+                    <th>OXA-48 (Class D)</th>
+                    <th>CRAB</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Polymyxins (Colistin/PMB)</td>
+                    <td class="spec-y">△</td><td class="spec-y">△</td><td class="spec-y">△</td><td class="spec-y">△</td><td class="spec-y">△</td><td class="spec-y">△</td><td class="spec-y">△</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Tigecycline</td>
+                    <td class="spec-r">✕</td><td class="spec-g">✓</td><td class="spec-y">△</td><td class="spec-g">✓</td><td class="spec-y">△</td><td class="spec-y">△</td><td class="spec-y">△</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Ceftazidime/Avibactam</td>
+                    <td class="spec-y">△</td><td class="spec-g">✓</td><td class="spec-g">✓</td><td class="spec-g">✓</td><td class="spec-r">✕</td><td class="spec-g">✓</td><td class="spec-r">✕</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Ceftolozane/Tazobactam</td>
+                    <td class="spec-g">✓</td><td class="spec-g">✓</td><td class="spec-r">✕</td><td class="spec-y">△</td><td class="spec-r">✕</td><td class="spec-y">△</td><td class="spec-r">✕</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Cefiderocol</td>
+                    <td class="spec-y">△</td><td class="spec-g">✓</td><td class="spec-y">△</td><td class="spec-g">✓</td><td class="spec-y">△</td><td class="spec-y">△</td><td class="spec-y">△</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Aztreonam/Avibactam</td>
+                    <td class="spec-y">△</td><td class="spec-g">✓</td><td class="spec-g">✓</td><td class="spec-g">✓</td><td class="spec-g">✓</td><td class="spec-g">✓</td><td class="spec-r">✕</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Imipenem/Relebactam</td>
+                    <td class="spec-y">△</td><td class="spec-g">✓</td><td class="spec-g">✓</td><td class="spec-g">✓</td><td class="spec-r">✕</td><td class="spec-r">✕</td><td class="spec-r">✕</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="id-grid-2" style="margin-top: 16px;">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">NFGNB 治療重點</div>
+                <ul class="guideline-list">
+                  <li><strong><em>Pseudomonas aeruginosa</em>：</strong>ENOUGH dose、必要時 prolonged infusion (pIF)、多重抗藥機轉（MIC matters）。</li>
+                  <li><strong><em>Acinetobacter baumannii</em>：</strong>Sulbactam-based therapy，<strong>先給 HIGH DOSE 再依腎功能調整</strong>（Unasyn, Brosym, Polymyxin, Minocycline, Tigecycline, Cefiderocol）。</li>
+                  <li><strong><em>Stenotrophomonas maltophilia</em>：</strong>Levofloxacin, Minocycline, Baktar, (Cefiderocol)。</li>
+                  <li><strong><em>Burkholderia cepacia</em>：</strong>Ceftazidime, Meropenem, Levofloxacin, Baktar（Baktar 通常感受性較高；β-lactam 易誘導抗藥；Zavicefta 可為選項）。</li>
+                </ul>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">GPC &amp; VRE 治療重點</div>
+                <ul class="guideline-list">
+                  <li><strong>MSSA：</strong>Cefazolin, Oxacillin ｜ <strong>Streptococcus：</strong>Penicillin, Ceftriaxone, Vancomycin, Meropenem。</li>
+                  <li><strong>MRSA：</strong>Vancomycin, Teicoplanin, Zinforo（<strong>Glycopeptide MIC ≤ 2 很重要！Loading dose 很重要！</strong>）。</li>
+                  <li><strong><em>E. faecalis</em>：</strong>Ampicillin ｜ <strong><em>E. faecium</em> / VRE：</strong>Daptomycin, Linezolid, Tigecycline。</li>
+                  <li><strong>VRE 實證亮點：</strong>嗜中性球低下病人使用 <strong>高劑量 Daptomycin (≥ 11 mg/kg)</strong> 存活率顯著較佳 (aHR 0.69)；<strong>Daptomycin + β-lactam 併用</strong>可顯著提升臨床成功率（63.4% vs 42.2%）。</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">Candida（念珠菌血症處置重點）</h3>
+            <div class="id-grid-2">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">用藥與台灣流行病學</div>
+                <ul class="guideline-list">
+                  <li><strong>一線首選 Echinocandins：</strong>Anidulafungin / Caspofungin / Micafungin / Rezafungin。</li>
+                  <li><strong>台灣 <em>C. tropicalis</em>：</strong>對 azole 類 MIC 較高（僅 +/-），建議依藥敏調整。</li>
+                  <li><strong><em>C. auris</em> / <em>C. krusei</em>：</strong>對 Fluconazole 抗藥（0）。</li>
+                </ul>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Bundle Care &amp; Work-up</div>
+                <ul class="guideline-list">
+                  <li><strong>CVC 移除：</strong>儘早於 <strong>&lt; 48–72 小時內</strong>移除 + Source control。</li>
+                  <li><strong>追蹤血培：</strong>每日追蹤至連續 3 天陰性；傳統療程為<strong>最後一次陽性血培後 14 天</strong>。</li>
+                  <li><strong>必查合併症：</strong>散瞳眼底檢查（尤其視覺症狀、意識改變、使用 echinocandins 或 <em>C. albicans</em> 菌血症）、心臟超音波（有危險因子、新心雜音或持續血培陽性）。</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">Invasive Mold Infection（侵襲性黴菌感染）</h3>
+            <div class="id-grid-2">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">高風險宿主因子（Host Factors）</div>
+                <ul class="guideline-list">
+                  <li>近期 Neutropenia（<strong>ANC &lt; 500/mm³ 持續 &gt; 10 天</strong>）</li>
+                  <li>血液惡性腫瘤、Allogeneic HSCT</li>
+                  <li>長期使用類固醇（過去 60 天內 <strong>≥ 0.3 mg/kg 超過 3 週</strong>）</li>
+                  <li>過去 90 天內使用 T-cell 免疫抑制劑（CNI, TNF-α blocker, 抗淋巴球單抗等）或 <strong>BTKi (如 Ibrutinib)</strong></li>
+                  <li><strong>Grade III–IV 急性 GVHD</strong>（腸道、肺、肝）且對一線類固醇無效</li>
+                </ul>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">影像學表現（血液/HSCT 最常見表現）</div>
+                <ul class="guideline-list">
+                  <li><strong>Nodules (94.5%) &amp; Halo sign (60.9%)：</strong>早期 IPA 指標 → <strong>立即啟動 anti-mould 治療</strong>。</li>
+                  <li><strong>Reverse halo sign：</strong>早期 Mucormycosis (PM) 指標 → <strong>考慮啟動 anti-mucor 治療</strong>。</li>
+                  <li><strong>Macronodules：</strong>非特異性但可能為 IMD → 考慮 BAL 並啟動抗黴菌治療。</li>
+                  <li><strong>Air-crescent sign (10.2%)：</strong>晚期表現，不需因此改變治療。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 14px;">
+              <table class="clinical-table compact">
+                <thead>
+                  <tr>
+                    <th style="width: 18%">抗黴菌藥物</th>
+                    <th style="width: 24%">主要適應症</th>
+                    <th style="width: 26%">主要不良反應</th>
+                    <th style="width: 32%">臨床／TDM 備註</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Voriconazole</td>
+                    <td>Aspergillosis, Fusariosis, Scedosporiosis</td>
+                    <td>肝毒性、QTc 延長、長期使用致骨膜炎/皮膚癌</td>
+                    <td>視覺異常/幻覺、光敏感；大量 CYP2C19/2C9/3A4 交互作用；<strong>需測 TDM</strong></td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Isavuconazole</td>
+                    <td>Aspergillosis, Mucormycosis</td>
+                    <td>肝毒性較低、QTc 縮短</td>
+                    <td>不良反應較少 (42% vs 60%)；<strong>無需常規 TDM</strong></td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Posaconazole</td>
+                    <td>Aspergillosis 與 Mucormycosis 替代；高風險預防首選</td>
+                    <td>肝毒性、潛在 QTc 延長、高血壓</td>
+                    <td><strong>需測 TDM</strong>；健保 10.6.10 給付：Grade III/IV aGVHD 高劑量類固醇 (最多 3 個月) 或 AML/高風險 MDS 誘導化療 (最多 2 次，ANC &gt; 500 或發生 IFI 停藥)</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Liposomal Amphotericin B</td>
+                    <td><strong>Mucormycosis 一線</strong>；Aspergillosis/Fusariosis 替代</td>
+                    <td>腎毒性、電解質異常（&gt;5 mg/kg/day 更明顯）</td>
+                    <td>輸注反應（發燒、畏寒、噁心）；注意腎功能與 K⁺/Mg²⁺ 補充</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Part 4 Stewardship & Take Home Message -->
+        <div class="tab-panel" id="tab-id-stewardship">
+          <div class="id-tab-inner">
+            <div class="alert-banner alert-danger" style="margin-bottom: 16px;">
+              <div class="alert-icon" aria-hidden="true">⚠</div>
+              <div>
+                <strong>You cannot treat a cancer fever with a meropenem.</strong>
+                <p>不當廣效抗生素將製造更多抗藥性並惡化預後：Quinolone 暴露 → 提高抗藥率；廣效抗生素 → VRE 風險；Zavicefta 暴露 → 可能升高 Cefiderocol MIC。</p>
+              </div>
+            </div>
+
+            <div class="id-grid-2">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title" style="color: var(--danger-text);">何時應盡早照會 ID（Call Early）</div>
+                <ul class="guideline-list">
+                  <li>Septic shock / 臨床惡化</li>
+                  <li>懷疑侵襲性黴菌感染（Suspected IFI）</li>
+                  <li>持續或反覆發燒（Persistent / recurrent fever）</li>
+                  <li>發現 CRE / CRAB / DTR 抗藥菌株</li>
+                </ul>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title" style="color: var(--teal-text);">務必嚴肅看待（Always Take Seriously）</div>
+                <ul class="guideline-list">
+                  <li>VRE bacteremia</li>
+                  <li><em>S. aureus</em> bacteremia</li>
+                  <li>Candidemia</li>
+                  <li>罕見致病菌（Unusual pathogen）</li>
+                  <li>感染源控制問題（Source-control problem，如導管／膿瘍）</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">照會 ID 前請準備的三要素（How to Call ID）</h3>
+            <div class="id-grid-3">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">1. HOST</div>
+                <ul class="guideline-list">
+                  <li>血液疾病與目前狀態</li>
+                  <li>ANC 數值與預期低下天數</li>
+                  <li>近期化療 / HSCT / 類固醇</li>
+                </ul>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">2. INFECTION</div>
+                <ul class="guideline-list">
+                  <li>臨床症候群與嚴重度</li>
+                  <li>已送檢的培養與影像結果</li>
+                </ul>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">3. ANTIMICROBIAL</div>
+                <ul class="guideline-list">
+                  <li>目前與近期使用之抗微生物製劑</li>
+                  <li>過去 MDRO 定殖或培養史</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">Take Home Message</h3>
+            <div class="id-grid-3">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Know the host.</div>
+                <p>ANC 只是免疫功能障礙的一部分（還需考量黏膜、T 細胞、B 細胞與補體）。</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">FN is an emergency.</div>
+                <p>嗜中性球低下發燒是急症：先抽培養，並立即給予經驗性抗生素。</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Look for a syndrome.</div>
+                <p>主動尋找感染源：Lung, Line, Gut, Skin, Perineum。</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Previous microbiology matters.</div>
+                <p>過去的培養與 MDRO 史至關重要，尤其在多重抗藥時代。</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Persistent fever needs reassessment.</div>
+                <p>持續發燒需要重新評估病因與感染源，而非反射性升級抗生素。</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Think fungal early in the right host.</div>
+                <p>對的高風險宿主及早懷疑黴菌感染，不確定時盡早照會 ID。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -720,7 +1289,7 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
     </div>
   </footer>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=20261130"></script>
+  <script src="app.js?v=20261130"></script>
 </body>
 </html>
