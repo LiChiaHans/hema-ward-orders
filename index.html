@@ -73,8 +73,7 @@
       <a class="nav-pill" href="#sec-nv" data-target="sec-nv">突破性止吐</a>
       <a class="nav-pill" href="#sec-admission" data-target="sec-admission">入院常用 &amp; TDM</a>
       <a class="nav-pill" href="#sec-ribavirin" data-target="sec-ribavirin">Ribavirin (RSV)</a>
-      <a class="nav-pill" href="#sec-lock" data-target="sec-lock">常用 Lock 泡法</a>
-      <a class="nav-pill" href="#sec-cri" data-target="sec-cri">ALT 使用建議 &amp; CRI 流程</a>
+      <a class="nav-pill" href="#sec-cri" data-target="sec-cri">CRBSI &amp; Lock therapy</a>
       <a class="nav-pill" href="#sec-templates" data-target="sec-templates">Posaconazole照會 &amp; 診斷書模板</a>
     </div>
   </nav>
@@ -318,45 +317,11 @@
       </div>
     </section>
 
-    <!-- 5. 血液科常用 Lock 處方及泡法 -->
-    <section class="content-section" id="sec-lock">
-      <div class="section-header">
-        <div>
-          <h2>常用 Antibiotic Lock 處方及泡法</h2>
-          <p>Port-A 抗生素封存療法（ALT）標準配製與醫囑開立（2026.11 版）</p>
-        </div>
-      </div>
-
-      <div class="alert-banner alert-danger">
-        <div class="alert-icon" aria-hidden="true">⚠</div>
-        <div>
-          <strong>血液科病人因血小板低「都不加 Heparin」！</strong>
-          <p>療程：<strong>Lock 10–14 天（至少 &gt; 7 天）</strong>，<strong>Q3D f/u Port-A culture</strong>（若 lock failure 則移除 Port-A）。</p>
-        </div>
-      </div>
-
-      <div class="table-card">
-        <div class="table-wrap">
-          <table class="clinical-table" id="lock-table">
-            <thead>
-              <tr>
-                <th style="width: 14%">藥品</th>
-                <th style="width: 11%">最終濃度</th>
-                <th style="width: 35%">處方（途徑：ALT）</th>
-                <th style="width: 40%">泡法與稀釋步驟</th>
-              </tr>
-            </thead>
-            <tbody id="lock-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. 抗生素封存療法 (ALT) 使用建議 & CRI 流程 -->
+    <!-- 5. CRBSI & Lock therapy（整合 ALT 使用建議、CRI 流程與常用 Lock 泡法） -->
     <section class="content-section" id="sec-cri">
       <div class="section-header">
         <div>
-          <h2>抗生素封存療法（ALT）使用建議 &amp; CRI 評估流程</h2>
+          <h2>CRBSI &amp; Lock therapy</h2>
           <p>國立臺灣大學醫學院附設醫院 內科部感染科、藥劑部（文件編號 <code>15660-2-000004</code> · 版次 1 · 檢視日期 2026/03/11）</p>
         </div>
       </div>
@@ -503,10 +468,21 @@
         </div>
       </div>
 
-      <!-- ALT 附表、泡製步驟、其他文獻與參考文獻 Tabs -->
-      <div class="table-card" style="margin-top: 20px;">
-        <div class="tabs-bar" role="tablist" aria-label="ALT 參考文獻與泡製步驟">
-          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-alt-tw" type="button">
+      <div class="alert-banner alert-danger" style="margin-top: 20px;">
+        <div class="alert-icon" aria-hidden="true">⚠</div>
+        <div>
+          <strong>血液科病人因血小板低「都不加 Heparin」！</strong>
+          <p>療程：<strong>Lock 10–14 天（至少 &gt; 7 天）</strong>，<strong>Q3D f/u Port-A culture</strong>（若 lock failure 則移除 Port-A）。</p>
+        </div>
+      </div>
+
+      <!-- 常用 Lock 泡法、ALT 附表、泡製步驟、其他文獻與參考文獻 Tabs -->
+      <div class="table-card">
+        <div class="tabs-bar" role="tablist" aria-label="Lock 泡法與 ALT 參考文獻">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-lock-prep" type="button">
+            常用 Lock 泡法
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-alt-tw" type="button">
             表一：ALT 稀釋液與濃度建議
           </button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-prep" type="button">
@@ -523,8 +499,28 @@
           </button>
         </div>
 
+        <!-- Tab 0: 常用 Lock 泡法 -->
+        <div class="tab-panel active" id="tab-lock-prep">
+          <div class="table-wrap">
+            <table class="clinical-table" id="lock-table">
+              <thead>
+                <tr>
+                  <th style="width: 14%">藥品</th>
+                  <th style="width: 11%">最終濃度</th>
+                  <th style="width: 35%">處方（途徑：ALT）</th>
+                  <th style="width: 40%">泡法與稀釋步驟</th>
+                </tr>
+              </thead>
+              <tbody id="lock-body"></tbody>
+            </table>
+          </div>
+          <div class="table-footnote">
+            Port-A 抗生素封存療法（ALT）標準配製與醫囑開立（2026.11 版）；血液科病人因血小板低均不加 Heparin。
+          </div>
+        </div>
+
         <!-- Tab 1: 表一 ALT 給藥途徑 -->
-        <div class="tab-panel active" id="tab-alt-tw">
+        <div class="tab-panel" id="tab-alt-tw">
           <div class="table-wrap">
             <table class="clinical-table compact">
               <thead>
