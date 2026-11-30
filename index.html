@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261130b" />
+  <link rel="stylesheet" href="styles.css?v=20261130c" />
 </head>
 <body>
   <header class="site-header">
@@ -79,6 +79,7 @@
       <button class="nav-pill active" data-target="sec-id-guide" type="button" aria-pressed="true">血液腫瘤感染指引 (ID)</button>
       <button class="nav-pill active" data-target="sec-tpn" type="button" aria-pressed="true">TPN</button>
       <button class="nav-pill active" data-target="sec-tdm" type="button" aria-pressed="true">TDM</button>
+      <button class="nav-pill active" data-target="sec-pdf-viewer" type="button" aria-pressed="true">簡報閱覽器 (PDF)</button>
     </div>
   </nav>
 
@@ -1002,7 +1003,7 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
         </div>
 
         <!-- Tab 3: Part 3 Pathogens -->
-        <div class="tab-panel" id="tab-pathogens">
+        <div class="tab-panel" id="tab-id-pathogens">
           <div class="id-tab-inner">
             <h3 class="id-subhead">Bacteria：3GCR Enterobacterales（ESBL vs AmpC）</h3>
             <div class="table-wrap">
@@ -1879,6 +1880,60 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
         </div>
       </div>
     </section>
+
+    <!-- 10. 簡報閱覽器 (PDF Viewer) -->
+    <section class="content-section" id="sec-pdf-viewer">
+      <div class="section-header">
+        <div>
+          <h2>教學簡報閱覽器（PDF Slide Viewer）</h2>
+          <p>直接於網頁瀏覽完整簡報，支援上／下一頁切換、頁碼跳轉、縮放與重點章節快速標籤</p>
+        </div>
+      </div>
+
+      <div class="card pdf-viewer-card">
+        <!-- 簡報切換 -->
+        <div class="pdf-doc-switcher" id="pdf-doc-switcher">
+          <button class="pdf-doc-btn active" data-doc="id" type="button">
+            血液腫瘤感染指引（ID 謝仁哲 · 72 頁）
+          </button>
+          <button class="pdf-doc-btn" data-doc="tpn" type="button">
+            TPN / TDM 教學晨會（林星羽 藥師 · 60 頁）
+          </button>
+        </div>
+
+        <!-- 重點標籤（Bookmarks） -->
+        <div class="pdf-bookmarks-wrap">
+          <span class="pdf-bookmarks-label">重點標籤：</span>
+          <div class="pdf-bookmarks" id="pdf-bookmarks"></div>
+        </div>
+
+        <!-- 控制列 -->
+        <div class="pdf-toolbar">
+          <div class="pdf-nav-group">
+            <button id="pdf-prev" class="pdf-ctrl-btn" type="button">← 上一頁</button>
+            <div class="pdf-page-jump">
+              <span>第</span>
+              <input id="pdf-page-input" type="number" min="1" value="1" aria-label="頁碼" />
+              <span>/ <strong id="pdf-page-count">--</strong> 頁</span>
+            </div>
+            <button id="pdf-next" class="pdf-ctrl-btn" type="button">下一頁 →</button>
+          </div>
+
+          <div class="pdf-zoom-group">
+            <button id="pdf-zoom-out" class="pdf-ctrl-btn" type="button" title="縮小">−</button>
+            <button id="pdf-zoom-fit" class="pdf-ctrl-btn" type="button" title="符合寬度">符合寬度</button>
+            <button id="pdf-zoom-in" class="pdf-ctrl-btn" type="button" title="放大">＋</button>
+            <a id="pdf-open-raw" class="pdf-ctrl-btn pdf-raw-link" href="pdfs/id-hematologic-malignancy.pdf" target="_blank" rel="noopener noreferrer">另開 PDF ↗</a>
+          </div>
+        </div>
+
+        <!-- 畫布區 -->
+        <div class="pdf-stage" id="pdf-stage" tabindex="0" aria-label="PDF 簡報顯示區（可使用左右方向鍵翻頁）">
+          <div class="pdf-loading" id="pdf-loading">載入簡報中...</div>
+          <canvas id="pdf-canvas"></canvas>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -1888,7 +1943,8 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
     </div>
   </footer>
 
-  <script src="data.js?v=20261130"></script>
-  <script src="app.js?v=20261130"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="data.js?v=20261130c"></script>
+  <script src="app.js?v=20261130c"></script>
 </body>
 </html>

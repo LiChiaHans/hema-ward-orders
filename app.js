@@ -414,6 +414,238 @@
     sync();
   }
 
+  // PDF Slide Viewer (PDF.js)
+  function setupPdfViewer() {
+    const canvas = document.getElementById("pdf-canvas");
+    const stage = document.getElementById("pdf-stage");
+    const loadingEl = document.getElementById("pdf-loading");
+    const prevBtn = document.getElementById("pdf-prev");
+    const nextBtn = document.getElementById("pdf-next");
+    const pageInput = document.getElementById("pdf-page-input");
+    const pageCountEl = document.getElementById("pdf-page-count");
+    const zoomInBtn = document.getElementById("pdf-zoom-in");
+    const zoomOutBtn = document.getElementById("pdf-zoom-out");
+    const zoomFitBtn = document.getElementById("pdf-zoom-fit");
+    const rawLink = document.getElementById("pdf-open-raw");
+    const bookmarksEl = document.getElementById("pdf-bookmarks");
+    const switcher = document.getElementById("pdf-doc-switcher");
+    if (!canvas || !stage) return;
+
+    const PDF_DOCS = {
+      id: {
+        url: "pdfs/id-hematologic-malignancy.pdf",
+        bookmarks: [
+          { label: "感染四面向", page: 3 },
+          { label: "免疫機轉總覽", page: 4 },
+          { label: "HSCT 時序", page: 9 },
+          { label: "疑似感染處置", page: 12 },
+          { label: "Multiplex PCR", page: 16 },
+          { label: "mNGS", page: 20 },
+          { label: "Galactomannan", page: 21 },
+          { label: "藥敏加開醫令", page: 24 },
+          { label: "ESBL vs AmpC", page: 29 },
+          { label: "CRE 藥物圖譜", page: 36 },
+          { label: "NFGNB 治療", page: 38 },
+          { label: "GPC & VRE", page: 43 },
+          { label: "Candida", page: 50 },
+          { label: "Invasive Mold", page: 55 },
+          { label: "抗黴菌藥比較", page: 66 },
+          { label: "Posaconazole 給付", page: 67 },
+          { label: "照會 ID & 總結", page: 71 }
+        ]
+      },
+      tpn: {
+        url: "pdfs/tpn-and-tdm.pdf",
+        bookmarks: [
+          { label: "NRS 2002", page: 4 },
+          { label: "PPN vs TPN", page: 6 },
+          { label: "熱量估算", page: 9 },
+          { label: "Refeeding", page: 11 },
+          { label: "Protein", page: 13 },
+          { label: "Lipid", page: 16 },
+          { label: "Carbohydrate / GIR", page: 17 },
+          { label: "商業配方比較", page: 20 },
+          { label: "TPN 開方介面", page: 22 },
+          { label: "原料與電解質", page: 31 },
+          { label: "Cyclic vs Continuous", page: 37 },
+          { label: "計算步驟", page: 38 },
+          { label: "膽汁鬱積", page: 42 },
+          { label: "TDM 總論", page: 44 },
+          { label: "Vancomycin", page: 49 },
+          { label: "Aminoglycoside", page: 51 },
+          { label: "Triazoles", page: 54 },
+          { label: "HD-MTX", page: 57 },
+          { label: "院內抽血總表", page: 58 },
+          { label: "特殊 TDM 醫令", page: 59 }
+        ]
+      }
+    };
+
+    const docCache = {};
+    let currentKey = "id";
+    let pdfDoc = null;
+    let currentPage = 1;
+    let scaleMode = "fit"; // "fit" or number
+    let currentScale = 1.0;
+    let renderTask = null;
+
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    function renderBookmarks() {
+      const bms = PDF_DOCS[currentKey].bookmarks;
+      bookmarksEl.innerHTML = bms
+        .map(
+          (b) =>
+            `<button class="pdf-bm-btn" type="button" data-page="${b.page}">${escapeHtml(b.label)} <span style="opacity:0.75">P.${b.page}</span></button>`
+        )
+        .join("");
+      highlightBookmark();
+    }
+
+    function highlightBookmark() {
+      const bms = PDF_DOCS[currentKey].bookmarks;
+      let activePage = null;
+      for (const b of bms) {
+        if (currentPage >= b.page) activePage = b.page;
+      }
+      bookmarksEl.querySelectorAll(".pdf-bm-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.page) === activePage);
+      });
+    }
+
+    async function renderPage(num) {
+      if (!pdfDoc) return;
+      currentPage = Math.max(1, Math.min(num, pdfDoc.numPages));
+      pageInput.value = currentPage;
+      pageInput.max = pdfDoc.numPages;
+      prevBtn.disabled = currentPage <= 1;
+      nextBtn.disabled = currentPage >= pdfDoc.numPages;
+      highlightBookmark();
+
+      loadingEl.textContent = `載入第 ${currentPage} 頁...`;
+      loadingEl.classList.remove("hidden");
+
+      try {
+        if (renderTask) {
+          try { renderTask.cancel(); } catch {}
+        }
+        const page = await pdfDoc.getPage(currentPage);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const availWidth = Math.max(300, stage.clientWidth - 36);
+        if (scaleMode === "fit") {
+          currentScale = availWidth / baseViewport.width;
+        }
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const viewport = page.getViewport({ scale: currentScale * dpr });
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.style.width = `${Math.floor(viewport.width / dpr)}px`;
+        canvas.style.height = `${Math.floor(viewport.height / dpr)}px`;
+
+        const ctx = canvas.getContext("2d");
+        renderTask = page.render({ canvasContext: ctx, viewport });
+        await renderTask.promise;
+        loadingEl.classList.add("hidden");
+      } catch (err) {
+        if (err && err.name === "RenderingCancelledException") return;
+        loadingEl.textContent = "簡報載入失敗，請點右上角「另開 PDF」檢視。";
+      }
+    }
+
+    async function loadDoc(key, targetPage = 1) {
+      currentKey = key;
+      const meta = PDF_DOCS[key];
+      rawLink.href = meta.url;
+      switcher.querySelectorAll(".pdf-doc-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.doc === key);
+      });
+      renderBookmarks();
+
+      if (!window.pdfjsLib) {
+        loadingEl.textContent = "PDF 引擎未載入，請點「另開 PDF」檢視。";
+        loadingEl.classList.remove("hidden");
+        return;
+      }
+
+      if (docCache[key]) {
+        pdfDoc = docCache[key];
+        pageCountEl.textContent = pdfDoc.numPages;
+        renderPage(targetPage);
+        return;
+      }
+
+      loadingEl.textContent = "載入簡報檔案中...";
+      loadingEl.classList.remove("hidden");
+      try {
+        const doc = await window.pdfjsLib.getDocument(meta.url).promise;
+        docCache[key] = doc;
+        if (currentKey !== key) return;
+        pdfDoc = doc;
+        pageCountEl.textContent = pdfDoc.numPages;
+        renderPage(targetPage);
+      } catch {
+        loadingEl.textContent = "無法載入簡報（本機預覽請用伺服器開啟，或點右上角「另開 PDF」）。";
+      }
+    }
+
+    switcher.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pdf-doc-btn");
+      if (!btn) return;
+      scaleMode = "fit";
+      loadDoc(btn.dataset.doc, 1);
+    });
+
+    bookmarksEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pdf-bm-btn");
+      if (!btn) return;
+      renderPage(Number(btn.dataset.page));
+    });
+
+    prevBtn.addEventListener("click", () => renderPage(currentPage - 1));
+    nextBtn.addEventListener("click", () => renderPage(currentPage + 1));
+    pageInput.addEventListener("change", () => {
+      const n = parseInt(pageInput.value, 10);
+      if (!isNaN(n)) renderPage(n);
+    });
+
+    zoomInBtn.addEventListener("click", () => {
+      scaleMode = "manual";
+      currentScale = Math.min(currentScale * 1.2, 3.0);
+      renderPage(currentPage);
+    });
+    zoomOutBtn.addEventListener("click", () => {
+      scaleMode = "manual";
+      currentScale = Math.max(currentScale / 1.2, 0.4);
+      renderPage(currentPage);
+    });
+    zoomFitBtn.addEventListener("click", () => {
+      scaleMode = "fit";
+      renderPage(currentPage);
+    });
+
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        renderPage(currentPage - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        renderPage(currentPage + 1);
+      }
+    });
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      if (scaleMode !== "fit" || !pdfDoc) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => renderPage(currentPage), 200);
+    });
+
+    loadDoc("id", 1);
+  }
+
   // Theme Toggle
   function setupTheme() {
     const btn = document.getElementById("theme-toggle");
@@ -439,5 +671,6 @@
   setupSearch();
   setupTabs();
   setupSectionToggles();
+  setupPdfViewer();
   setupTheme();
 })();
