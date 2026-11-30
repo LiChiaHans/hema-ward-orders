@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261130" />
+  <link rel="stylesheet" href="styles.css?v=20261130b" />
 </head>
 <body>
   <header class="site-header">
@@ -77,6 +77,8 @@
       <button class="nav-pill active" data-target="sec-cri" type="button" aria-pressed="true">CRBSI &amp; Lock therapy</button>
       <button class="nav-pill active" data-target="sec-templates" type="button" aria-pressed="true">Posaconazole照會 &amp; 診斷書模板</button>
       <button class="nav-pill active" data-target="sec-id-guide" type="button" aria-pressed="true">血液腫瘤感染指引 (ID)</button>
+      <button class="nav-pill active" data-target="sec-tpn" type="button" aria-pressed="true">TPN</button>
+      <button class="nav-pill active" data-target="sec-tdm" type="button" aria-pressed="true">TDM</button>
     </div>
   </nav>
 
@@ -1274,6 +1276,603 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
               <div class="id-mini-card searchable-item">
                 <div class="id-mini-title">Think fungal early in the right host.</div>
                 <p>對的高風險宿主及早懷疑黴菌感染，不確定時盡早照會 ID。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TPN (Parenteral Nutrition) -->
+    <section class="content-section" id="sec-tpn">
+      <div class="section-header">
+        <div>
+          <h2>TPN（靜脈營養 Parenteral Nutrition）</h2>
+          <p>整理自 2026/09/21 血液科教學晨會（林星羽 藥師）：NRS 2002、PPN vs TPN、熱量與三大營養素計算、院內開方與併發症處置</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="tabs-bar" role="tablist" aria-label="TPN 靜脈營養分頁">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-tpn-overview" type="button">
+            1. 評估、PPN vs TPN &amp; 配方
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-tpn-calc" type="button">
+            2. 熱量與三大營養素計算
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-tpn-order" type="button">
+            3. 院內開方實務 &amp; 電解質
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-tpn-comp" type="button">
+            4. Refeeding &amp; 膽汁鬱積
+          </button>
+        </div>
+
+        <!-- Tab 1: Overview & Formulas -->
+        <div class="tab-panel active" id="tab-tpn-overview">
+          <div class="id-tab-inner">
+            <div class="id-grid-2">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">腸道營養（EN）優先原則 &amp; NRS 2002 評估</div>
+                <ul class="guideline-list">
+                  <li><strong>EN 優勢：</strong>維持腸道屏障（↓ 感染率）、保留免疫功能、下調發炎反應、較佳血糖控制、預防壓力性潰瘍、費用低。</li>
+                  <li><strong>NRS 2002 篩檢：</strong>評估 <strong>Weight loss</strong>、<strong>BMI</strong>、<strong>Oral intake</strong> + <strong>疾病嚴重度</strong>（血液惡性腫瘤 = Moderate 2 分；HSCT / ICU APACHE-II &gt;10 = Severe 3 分）+ <strong>年齡 ≥ 70 歲</strong>（+1 分）。</li>
+                  <li><strong>判讀：</strong>0–2 分每週重評；<strong>3–7 分</strong>屬營養風險，需建立營養照護計畫。</li>
+                </ul>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">滲透壓切點：PPN vs TPN</div>
+                <ul class="guideline-list">
+                  <li><strong>滲透壓估算：</strong>Protein 1% = <code>100 mOsm/L</code>、Dextrose 1% = <code>50 mOsm/L</code>、Electrolytes 1 mEq/L = <code>1 mOsm/L</code>。</li>
+                  <li><strong>PPN（Osm &lt; 900 mOsm/L，可走周邊）：</strong>Taita No.5 (669)、D10W (500)、Bfluid (858)、Fat emulsion (380)。</li>
+                  <li><strong>TPN（Osm ≥ 900 mOsm/L，須走 Central line）：</strong>D50W (2500)、Nutriflex (2100)、Clinimix (1625)、Oliclinomel (1450)、Modified TPN。</li>
+                  <li><strong>配方選擇路徑：</strong>食慾下降 → PPN；Total NPO 且 45–100 kg 腎/電解質正常 → Commercial TPN（濃縮選 Nutriflex 1000；補水選 Clinimix 1500；&gt;70 kg 選 Nutriflex 1500）；電解質異常／肝腎功能不全／極端體重 → <strong>Modified TPN</strong>。</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">院內常見商業配方規格比較</h3>
+            <div class="table-wrap">
+              <table class="clinical-table compact">
+                <thead>
+                  <tr>
+                    <th>品項 (分類)</th>
+                    <th>體積 / Osm</th>
+                    <th>熱量 (Kcal/bag)</th>
+                    <th>Glucose (g)</th>
+                    <th>Amino Acid (g)</th>
+                    <th>Fat (g)</th>
+                    <th>重要電解質 (mEq/bag) &amp; 備註</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">D10W <span class="badge badge-teal">PPN</span></td>
+                    <td>500 mL / 500</td>
+                    <td>170</td>
+                    <td>50</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>純葡萄糖水（D50W 500 mL = 250 g / 850 Kcal / 2500 mOsm/L 須走中心靜脈）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Taita No.5 <span class="badge badge-teal">PPN</span></td>
+                    <td>400 mL / 669</td>
+                    <td>160</td>
+                    <td>40</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>Na 14.4, K 7.2, Mg 1.2, Cl 6.8, Acetate 11.2, P 4.8 mmol（~D10W + 電解質）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Bfluid <span class="badge badge-teal">PPN</span></td>
+                    <td>1000 mL / ~900</td>
+                    <td>420</td>
+                    <td>75</td>
+                    <td>30</td>
+                    <td>—</td>
+                    <td>Na 35, K 20, Ca 5, Mg 5, Cl 35, P 10 mmol, Acetate 16, Zn 0.325 mg, B1 1.5 mg</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">SMOFlipid 20% <span class="badge badge-teal">PPN</span></td>
+                    <td>250 mL / 380</td>
+                    <td>500 (2/mL)</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>50</td>
+                    <td>MCT 6% / Soybean 6% / Fish oil 3% / Olive 5% / 蛋黃卵磷脂 1.2%（周邊可用）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Clinimix N17G35E <span class="badge badge-info">TPN</span></td>
+                    <td>1500 mL / 1625</td>
+                    <td>1350</td>
+                    <td>263</td>
+                    <td>75</td>
+                    <td>—</td>
+                    <td>Na 53, <strong>K 45</strong>, Ca 6.8, Mg 7.6, Cl 60, P 22.5 mmol, Acetate 113（45–70 kg 適用）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Nutriflex 70/240 (1L) <span class="badge badge-info">TPN</span></td>
+                    <td>1000 mL / 2100</td>
+                    <td>1240</td>
+                    <td>240</td>
+                    <td>70</td>
+                    <td>—</td>
+                    <td>Na 40.5, K 25.7, Ca 8.2, Mg 10, Cl 49.5, P 14.7 mmol, Acetate 22（45–70 kg 適用）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Nutriflex (1.5L) <span class="badge badge-info">TPN</span></td>
+                    <td>1500 mL / 2100</td>
+                    <td>1860</td>
+                    <td>360</td>
+                    <td>105</td>
+                    <td>—</td>
+                    <td>Na 60.8, K 38.6, Ca 12.4, Mg 15, Cl 74.3, P 22.1 mmol, Acetate 33</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Oliclinomel N7-1000E <span class="badge badge-amber">3-in-1 TPN</span></td>
+                    <td>1500 mL / 1450</td>
+                    <td>1800</td>
+                    <td>240</td>
+                    <td>60</td>
+                    <td>60</td>
+                    <td>Na 48, K 36, Ca 6, Mg 6.6, Cl 72, P 15 mmol, Acetate 86 · <strong>不適用於 BW &lt; 60 kg</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Calculation -->
+        <div class="tab-panel" id="tab-tpn-calc">
+          <div class="id-tab-inner">
+            <h3 class="id-subhead">TPN 計算 6 步驟（依臨床／疾病狀態調整）</h3>
+            <div class="id-mini-card searchable-item" style="margin-bottom: 16px;">
+              <ol class="guideline-list">
+                <li><strong>Step 0：</strong>確認 <strong>Central line</strong> (若用 TPN)、RFT、LFT、Electrolytes。</li>
+                <li><strong>Step 1 液體需求：</strong><code>30–35 mL/kg/day</code>。</li>
+                <li><strong>Step 2 熱量目標：</strong><code>25–35 kcal/kg/day</code>（<strong>Start low</strong> 以預防 refeeding syndrome）。</li>
+                <li><strong>Step 3 三大營養素：</strong>Protein (<code>1.2–1.5 g/kg/day</code>) → Lipid (<code>≤ 1 g/kg/day</code>) → Dextrose (<strong>GIR ≤ 5 mg/kg/min</strong>)。</li>
+                <li><strong>Step 4–5 添加物：</strong>Electrolytes 依檢驗與用藥調整；Multivitamin、Trace element、Zinc、Insulin。</li>
+                <li><strong>Step 6 輸注模式：</strong>Cyclic (16–20 hrs, off 5–8 hrs) 或 Continuous (24 hrs)，確認 <strong>GIR ≤ 5 mg/kg/min</strong>。</li>
+              </ol>
+            </div>
+
+            <div class="id-grid-2">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">熱量估算 &amp; 計算體重選擇</div>
+                <ul class="guideline-list">
+                  <li><strong>壓力程度熱量：</strong>Mild stress <code>20–25</code> / Moderate stress 或營養不良 <code>25–30</code> / Severe stress 或重症 <code>30–35 kcal/kg/day</code>（急性期前 3 天避免 overfeeding）。</li>
+                  <li><strong>體重極端調整：</strong>
+                    <br />• 嚴重體重減輕（&lt; 80% IBW）：使用 <strong>current BW</strong>（小心 refeeding）。
+                    <br />• 肥胖（BMI &gt; 30 或 &gt; 130% IBW）：使用 <strong>Adjusted BW = IBW + 0.25 × (Total BW − IBW)</strong>。
+                    <br />• IBW 公式：男 <code>(BH[cm] − 80) × 0.7</code>；女 <code>(BH[cm] − 70) × 0.6</code>。
+                  </li>
+                </ul>
+              </div>
+
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Protein (4 kcal/g) 需求與配方選擇</div>
+                <ul class="guideline-list">
+                  <li><strong>住院一般：</strong>Mild <code>1–1.2</code> / Moderate <code>1.2–1.5</code> / Severe <code>1.5–2 g/kg/day</code>（燒燙傷／多重創傷需更高）。</li>
+                  <li><strong>腎衰竭：</strong>CKD 未透析 <code>0.6–1</code> / CKD 透析 <code>1.2</code> / AKI <code>1.2–2.0</code> / CRRT <code>1.8–2.5 g/kg/day</code> → 需較高 <strong>EAA</strong> 比例。</li>
+                  <li><strong>肝衰竭／肝腦病變：</strong><code>1.2–1.5 g/kg/day</code>（ESPEN 2020：<strong>不可限制蛋白質</strong>以免增加肌肉分解）→ 可選較高 <strong>BCAA</strong> 比例促進氨代謝。</li>
+                </ul>
+              </div>
+
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Lipid (9 kcal/g；10% = 1.1, 20% = 2 kcal/mL)</div>
+                <ul class="guideline-list">
+                  <li><strong>禁忌症：對蛋黃 (egg yolk) 過敏者禁用</strong>。</li>
+                  <li><strong>劑量與速率：</strong><code>≤ 1 g/kg/day</code> (~30% 總熱量，上限 1.5)；輸注速率 <strong>≤ 0.11–0.15 g/kg/hr</strong>，且單瓶輸注 <strong>&lt; 12 小時</strong>（無菌考量）。例如 20% 250 mL 給 50 kg 病人需 <strong>≥ 420 分鐘</strong>。</li>
+                  <li>輸注過快會影響肺功能、免疫、血小板功能並致高三酸甘油酯血症；Fish oil (Omega-3) 相較 Soybean oil 較不易促發炎。</li>
+                </ul>
+              </div>
+
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Carbohydrate &amp; Cyclic vs Continuous</div>
+                <ul class="guideline-list">
+                  <li><strong>熱量與 GIR：</strong>Glucose 4 kcal/g（Dextrose monohydrate 3.4 kcal/g），佔剩餘熱量 (~40%)。<strong>GIR ≤ 5 mg/kg/min</strong>（重症 &lt; 4）；過快會增加 CO₂ 生成、高血糖與肝功能異常。</li>
+                  <li><strong>高血糖處置：</strong>PN 內加 Insulin <code>1–2 U / 10 g dextrose</code>。</li>
+                  <li><strong>Cyclic (16–20 hr/day, off 5–8 hr)：</strong>適合肝功能異常、預防 TPN 膽汁鬱積、管路有限者（選 <code>IF(CVC)</code>）。</li>
+                  <li><strong>Continuous (24 hr)：</strong>適合糖尿病、血糖控制差、體液不穩者（選 <code>cIF(CVC)</code>）。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Ordering & Electrolytes -->
+        <div class="tab-panel" id="tab-tpn-order">
+          <div class="id-tab-inner">
+            <div class="alert-banner alert-danger" style="margin-bottom: 16px;">
+              <div class="alert-icon" aria-hidden="true">⚠</div>
+              <div>
+                <strong>TPN 藥局開方時限 &amp; 額外醫令提醒</strong>
+                <p>由 TPN 藥局調配之 Modified TPN 或商業配方，<strong>週一至週五 16:30 前</strong>需開立／renew（週一～四開 1 天、週五開 3 天、週六日無法開方）。TPN 醫令<strong>不含 Fat emulsion 與 Insulin</strong>，需另外開立！無臨床藥師之病房可照會藥劑部「<code>成人TPN_(其他照會)</code>」。</p>
+              </div>
+            </div>
+
+            <div class="id-grid-2">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">院內 TPN 處方介面重點</div>
+                <ul class="guideline-list">
+                  <li><strong>一般處方開立商業配方：</strong>隨時可開（UDD 發藥，護理師加藥）；<strong>TPN 頁籤開立：</strong>由 TPN 藥局直接加入 MV 與 TE。</li>
+                  <li><strong>半自助餐 (TPN-Adult-1~4)：</strong>Dextrose% 與 AA% 固定，其餘體積、流速與電解質可調。</li>
+                  <li><strong>全自助餐 (TPN-Adult-modified / BCAA-rich)：</strong>所有成分皆可自行調整；注意下方「<strong>總量/day</strong>」才是實際給到病人的總量。</li>
+                  <li><strong>Trace element / Zn：</strong>Addaven 請填 <code>10 mL</code>；自費 ZnSO₄ 填 <code>6.75 mg</code> 的倍數。</li>
+                </ul>
+              </div>
+
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">原料體積超過預設總體積 &amp; 檢核常見問題</div>
+                <ul class="guideline-list">
+                  <li><strong>原料換算：</strong>D50W <code>2 mL → 1g dextrose</code>；Aminoven 15% <code>6.7 mL → 1g AA</code>；BCAA (Aminosteril N-Hepa 8%) <code>12.5 mL → 1g AA</code>。</li>
+                  <li><strong>無法調配時：</strong>系統可檢核 Dextrose/AA 濃度過高、鈣磷相容性（依 AA 濃度）、Na/K/P 搭配與 Cl 建議值；但<strong>不會檢核原料體積是否超過總體積</strong>，若超過請<strong>增加總體積</strong>或<strong>減少原料</strong>。</li>
+                  <li><strong>電解質三提醒：</strong>(1) 依前日 PN + 額外補鉀量合併計算；(2) 非 BCAA 配方 <strong>Na ≠ 0 mEq/L</strong>；(3) <strong>Cl 最少需大於電腦建議量</strong>（離子平衡）。</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">TPN 電解質原料、Vitamins 與 Trace Elements</h3>
+            <div class="id-grid-2">
+              <div class="table-wrap">
+                <table class="clinical-table compact">
+                  <thead>
+                    <tr>
+                      <th>電解質原料</th>
+                      <th>濃度組成（較純液體少）</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="searchable-row"><td class="indication-cell">3% NaCl</td><td>Na 0.513 mEq/mL, Cl 0.513 mEq/mL</td></tr>
+                    <tr class="searchable-row"><td class="indication-cell">Na acetate</td><td>Na 4 mEq/mL, Acetate 4 mEq/mL</td></tr>
+                    <tr class="searchable-row"><td class="indication-cell">KCl</td><td>K 2 mEq/mL, Cl 2 mmol/mL</td></tr>
+                    <tr class="searchable-row"><td class="indication-cell">K₃PO₄</td><td>K 4.4 mEq/mL, P 3 mmol/mL</td></tr>
+                    <tr class="searchable-row"><td class="indication-cell">MgSO₄</td><td>Mg 0.8 mEq/mL</td></tr>
+                    <tr class="searchable-row"><td class="indication-cell">Ca gluconate</td><td>Ca 0.465 mEq/mL</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Vitamins &amp; Trace Elements 注意事項</div>
+                <ul class="guideline-list">
+                  <li><strong>Lyo-Povigent 4 mL/vial (QD)：</strong>含綜合維生素及 <strong>Vitamin K₁ 2 mg/vial</strong>（長期缺 Vit K 易出血；<strong>Warfarin 使用者需注意</strong>）。</li>
+                  <li><strong>Addaven 10 mL/amp (QD)：</strong>含 Zn 5mg, Cu 0.38mg, Mn 55mcg, Se 79mcg, Fe 1.1mg, Cr, I, Mo, F。</li>
+                  <li><strong>Cu, Mn 經膽道排除：</strong><strong>膽汁鬱積 (Cholestasis) 可每週省略 3 天</strong>。</li>
+                  <li><strong>Zn 經腸胃道流失：</strong>每公升 GI 液體流失 12–17 mg Zn，缺乏會致傷口癒合不良；嚴重腹瀉／GI 流失可額外加自費 <strong>Zinc Sulfate 6.75 mg/amp</strong>。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Refeeding & Cholestasis -->
+        <div class="tab-panel" id="tab-tpn-comp">
+          <div class="id-tab-inner">
+            <div class="id-grid-2">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title" style="color: var(--danger-text);">Refeeding Syndrome（再餵食症候群）</div>
+                <ul class="guideline-list">
+                  <li><strong>危險因子：</strong>BMI &lt; 16 kg/m²、3–6 個月體重減輕 &gt; 15%、超過 10 天幾乎無進食、原本低 K / Mg / P。</li>
+                  <li><strong>機轉表現：</strong>胰島素分泌上升 → 細胞快速攝取 <strong>K⁺、Mg²⁺、PO₄²⁻ 與 Thiamine</strong> → 低血鉀、低血鎂、低血磷、維生素 B1 缺乏、水鈉滯留水腫。</li>
+                  <li><strong>預防：</strong>Start low and go slow（<strong>&lt; 20 kcal/kg/day</strong> 或 1000 kcal/day，4–7 天漸增）；先矯正 K/Mg/P；<strong>TPN 前給 Thiamine (Vit. B1) 100 mg/day 至 Day 3</strong>；第一週密切監測生命徵象與電解質。</li>
+                  <li><strong>處置：</strong>若電解質難矯正或驟降 → <strong>將熱量／Dextrose 減半 50%</strong>，再依臨床狀況每 1–2 天逐步增加約 33% 目標量。</li>
+                </ul>
+              </div>
+
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title" style="color: var(--amber-text);">Hepatic Dysfunction — Cholestasis（膽汁鬱積）</div>
+                <ul class="guideline-list">
+                  <li><strong>定義與發生時間：</strong>使用 TPN 後 2–3 週出現，<strong>serum D-bil &gt; 2 mg/dL</strong>（務必先排除藥物、膽道疾病、病毒性肝炎、GVHD）。</li>
+                  <li><strong>處置原則：</strong>
+                    <br />• 儘早恢復腸道進食（Enteral feeding）。
+                    <br />• 降低熱量至 <strong>&lt; 25 kcal/kg/day</strong>（Fat &lt; 1 g/kg/day 且選高 MCT/LCT；Dextrose &lt; 15 kcal/kg/day）。
+                    <br />• 減少 Trace element 中的 <strong>Cu / Mn</strong>。
+                    <br />• 改用 <strong>Cyclic TPN</strong>（off 5–8 小時，<strong>注意 off 期間低血糖</strong>）。
+                    <br />• 給予 <strong>Urso (Ursodeoxycholic acid) 20–30 mg/kg/day</strong>（60 kg 約 100 mg/tab 12# /day）。
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. TDM (Therapeutic Drug Monitoring) -->
+    <section class="content-section" id="sec-tdm">
+      <div class="section-header">
+        <div>
+          <h2>TDM（藥物血中濃度監測 Therapeutic Drug Monitoring）</h2>
+          <p>整理自 2026/09/21 血液科教學晨會（林星羽 藥師）：PK 原則、院內抽血一覽表、Vancomycin / Aminoglycoside / Triazoles / HD-MTX 與特殊醫令</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="tabs-bar" role="tablist" aria-label="TDM 藥物濃度監測分頁">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-tdm-summary" type="button">
+            1. 總覽 &amp; 院內抽血總表
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-tdm-abx" type="button">
+            2. Vancomycin &amp; Aminoglycoside
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-tdm-azole" type="button">
+            3. Triazoles &amp; High-Dose MTX
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-tdm-orders" type="button">
+            4. 院內特殊 TDM 醫令
+          </button>
+        </div>
+
+        <!-- Tab 1: Overview & Master Table -->
+        <div class="tab-panel active" id="tab-tdm-summary">
+          <div class="id-tab-inner">
+            <div class="alert-banner alert-danger" style="margin-bottom: 16px;">
+              <div class="alert-icon" aria-hidden="true">⚠</div>
+              <div>
+                <strong>臨床警訊（Clinical Red Flag）與 Steady-State 原則</strong>
+                <p>達穩定狀態（Steady-state）需固定劑量給藥<strong>超過 4 個半衰期</strong>。中毒或過量的診斷<strong>不應單靠血清濃度</strong>（Peak 或隨機濃度非唯一標準），必須結合臨床症狀；若有中毒疑慮，應立即抽血檢測。</p>
+              </div>
+            </div>
+
+            <div class="id-grid-4" style="margin-bottom: 18px;">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">體液與分佈體積</div>
+                <p>腹水、肺水腫、發燒影響：Aminoglycosides、MTX（易蓄積於 third space）。</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">蛋白質結合率</div>
+                <p>低白蛋白血症影響：Phenytoin、Valproic acid（需公式校正真實游離濃度）。</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">肝腎廓清率</div>
+                <p>腎衰影響 Digoxin（ESRD 達穩態需 15–20 天）；肝硬化影響 Carbamazepine、Triazoles。</p>
+              </div>
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">藥物交互作用</div>
+                <p>CYP450 誘導／抑制劑、PPI/H2B 影響胃腸吸收：Posaconazole、Itraconazole、Cyclosporine。</p>
+              </div>
+            </div>
+
+            <h3 class="id-subhead">院內血液科常見 TDM 抽血時間與管數總表</h3>
+            <div class="table-wrap">
+              <table class="clinical-table compact">
+                <thead>
+                  <tr>
+                    <th>藥品</th>
+                    <th>開始用藥／劑量改變後多久 TDM</th>
+                    <th>每次抽血</th>
+                    <th>抽血醫令</th>
+                    <th>抽血時間與注意事項</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Cyclosporine (CsA)</td>
+                    <td>2–3 天</td>
+                    <td>1 管</td>
+                    <td>Cyclosporine A (C0)</td>
+                    <td><strong>給藥之前</strong>（<strong>禁止從曾經注射給藥管路抽血</strong>）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Tacrolimus (FK-506)</td>
+                    <td>口服 2–3 天<br />針劑 24hr 輸注 2–3 天</td>
+                    <td>1 管</td>
+                    <td>Tacrolimus, FK-506</td>
+                    <td>口服：<strong>給藥之前</strong><br />24hr 輸注：任何時間（<strong>從非給藥側周邊靜脈抽血</strong>）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Vancomycin</td>
+                    <td>4–5 劑（約 2–4 天）<br />HD 病人：第 3 次洗腎前</td>
+                    <td><strong>2 管</strong><br />HD：1 管</td>
+                    <td>Vancomycin (高峰 或 隨機)<br />Vancomycin (低谷 或 隨機)</td>
+                    <td>(1) 結束輸注後至少 2 小時；(2) 給藥之前<br />HD 病人：洗腎前濃度（pre-HD level）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Amikacin / Gentamicin</td>
+                    <td>1 劑（當天或隔天）<br />3–4 劑（約 3–4 天）<br />HD：第 3 次洗腎前</td>
+                    <td>1 管<br /><strong>2 管</strong><br />HD：1 管</td>
+                    <td>Amikacin (高峰/隨機)<br />Amikacin (低谷/隨機)</td>
+                    <td>1 劑 (ODD)：第 1 劑給藥後 <strong>6–14 小時內隨機抽</strong><br />3–4 劑：(1) 結束輸注後約 2 小時；(2) 結束輸注後約 6 小時<br />HD：洗腎前濃度（pre-HD level）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Posaconazole (Posanol)</td>
+                    <td>≥ 7 天</td>
+                    <td>1 管</td>
+                    <td>[自費] antifungal level</td>
+                    <td>給藥之前（<strong>每週三上機一次</strong>）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Voriconazole (Vfend)</td>
+                    <td>≥ 5 天</td>
+                    <td>1 管</td>
+                    <td>[自費] antifungal level</td>
+                    <td>給藥之前（<strong>每週三上機一次</strong>）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Isavuconazole (Cresemba)</td>
+                    <td>≥ 14 天</td>
+                    <td>1 管</td>
+                    <td>[自費] antifungal level</td>
+                    <td>給藥之前（<strong>每週三上機一次</strong>）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Methotrexate (MTX)</td>
+                    <td>Day 3 開始直到 &lt; 0.05</td>
+                    <td>1 管</td>
+                    <td>Methotrexate (指定/隨機)</td>
+                    <td>任何時間</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Vancomycin & Aminoglycoside -->
+        <div class="tab-panel" id="tab-tdm-abx">
+          <div class="id-tab-inner">
+            <div class="id-grid-2">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Vancomycin TDM 原則</div>
+                <ul class="guideline-list">
+                  <li><strong>目標：AUC/MIC = 400–600</strong>（穩定狀態時間約 <strong>2–3 天</strong>）。</li>
+                  <li><strong>兩點濃度計算：</strong>Peak（輸注結束後 1–2 小時，實務至少 2 小時）+ Trough（下一劑前）。若 MIC &lt; 1 mcg/mL，以 <code>1 mcg/mL</code> 計算（可使用 <a href="https://www.sanfordguide.com/vanco-auc24-calculator/" target="_blank" rel="noopener noreferrer" class="ext-link">Sanford Vanco AUC24 Calculator ↗</a>）。</li>
+                  <li><strong>僅測 Trough 之例外情況：</strong>
+                    <br />• 兒科或無併發症感染：<code>10–15 mcg/mL</code>
+                    <br />• 洗腎病人（Pre-HD level）：<code>15–20 mcg/mL</code>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">Aminoglycoside ODD (Gentamicin 7 / Amikacin 15 mg/kg)</div>
+                <ul class="guideline-list">
+                  <li><strong>單點隨機抽血 (Nomogram)：</strong>第 1 劑開始輸注後 <strong>6–14 小時</strong>內任一時間點抽血 → 對照 Hartford Nomogram 決定間隔（Q24h / Q36h / Q48h）。<strong>⚠ Amikacin 濃度需除以 2 後再對圖表！</strong></li>
+                  <li><strong>兩點抽血 (Extended-Interval)：</strong>輸注結束後 <strong>2 小時</strong>（算 Peak）與 <strong>6 小時</strong>（算 Trough）各抽一次，計算後調整下次給藥間隔。</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">Aminoglycoside Extended-Interval Dosing (ODD) 目標濃度</h3>
+            <div class="table-wrap">
+              <table class="clinical-table compact">
+                <thead>
+                  <tr>
+                    <th>Drug</th>
+                    <th>Peak G(+)</th>
+                    <th>Peak UTI</th>
+                    <th>Peak G(-)</th>
+                    <th>Peak TB/NTM</th>
+                    <th>Trough G(+)</th>
+                    <th>Trough G(-)</th>
+                    <th>Trough NTM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Gentamicin</td>
+                    <td>10–12</td>
+                    <td>12–16</td>
+                    <td>16–20*</td>
+                    <td>NE</td>
+                    <td>&lt; 1</td>
+                    <td>—</td>
+                    <td>NE</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Amikacin</td>
+                    <td>NE</td>
+                    <td>NA</td>
+                    <td>40–60</td>
+                    <td>25–40<sup>#</sup></td>
+                    <td>NE</td>
+                    <td>&lt; 2</td>
+                    <td>&lt; 4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted-note" style="margin-top: 8px;">*肺炎／骨髓炎／菌血症／嚴重感染／<em>Pseudomonas</em> 目標 Peak 為 18–20 mcg/mL；<sup>#</sup> 10–15 mg/kg QD 或 10–25 mg/kg TIW。（單位：mcg/mL；傳統多次給藥現已少用）</p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Triazoles & MTX -->
+        <div class="tab-panel" id="tab-tdm-azole">
+          <div class="id-tab-inner">
+            <div class="id-mini-card searchable-item" style="margin-bottom: 16px;">
+              <div class="id-mini-title">Triazoles TDM 監測時機與抽血時間</div>
+              <p><strong>何時監測：</strong>初次用藥或劑量／劑型改變 (IV→PO)、特殊 PK（GI 吸收問題、肝腎異常、極端體重、ECMO、HD）、併用 CYP450 藥物交互作用、嚴重或深層感染（CNS/高 MIC）、療效不佳、懷疑毒性或順從性不佳。<strong>抽血時間點：達穩態後之 C<sub>trough</sub>（給藥前 30 分鐘內）</strong>。</p>
+            </div>
+
+            <h3 class="id-subhead">附件一、成人 Triazoles 類抗黴菌藥品濃度監測建議</h3>
+            <div class="table-wrap">
+              <table class="clinical-table compact">
+                <thead>
+                  <tr>
+                    <th>藥品</th>
+                    <th>建議族群</th>
+                    <th>達穩定濃度時間</th>
+                    <th>目標血中低谷濃度</th>
+                    <th>毒性與臨床備註</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Voriconazole</td>
+                    <td>所有病人</td>
+                    <td>≥ 5 天</td>
+                    <td>一般：<code>1–5.5 mcg/mL</code><br />嚴重感染<sup>a</sup>：<code>2–6 mcg/mL</code></td>
+                    <td>&gt; 5.5 mcg/mL 易發生視覺異常、幻覺、肝毒性（亞洲人 CYP2C19 變異多、非線性 PK）</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Posaconazole</td>
+                    <td>所有病人</td>
+                    <td>≥ 7 天</td>
+                    <td>預防：<code>≥ 0.7 mcg/mL</code><br />治療：<code>&gt; 1.25 mcg/mL</code></td>
+                    <td>&gt; 1.83 易肝毒性；&gt; 3 易假性高醛固酮增多症；&gt; 3.75 不良反應風險高</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Isavuconazole</td>
+                    <td>特殊族群<sup>b</sup></td>
+                    <td>≥ 14 天</td>
+                    <td><code>2–5 mcg/mL</code><br />最低有效<sup>c</sup>：<code>≥ 1 mcg/mL</code></td>
+                    <td>必要時可提早至 ≥ 7 天測（需留意後續累積）；Mucor／難治／高 MIC 建議 ≥ 2；&gt; 5.86 易 GI 不適／肝指數上升</td>
+                  </tr>
+                  <tr class="searchable-row">
+                    <td class="indication-cell">Itraconazole</td>
+                    <td>所有病人</td>
+                    <td>≥ 7 天</td>
+                    <td>預防：<code>≥ 0.5 mcg/mL</code><br />治療：<code>≥ 1 mcg/mL</code></td>
+                    <td>吸收最不穩定（變異大）；&gt; 3 mcg/mL 易 GI 不適、肝指數上升、心臟毒性及神經學症狀</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted-note" style="margin-top: 8px;">檢驗操作時間：<strong>每週三上機一次</strong>，報告時間：每週四下午。<sup>a</sup> 多灶性／瀰漫性、CNS 等深層感染或 MIC = 2 mg/L；<sup>b</sup> 抗藥性、療效不佳、不良反應、交互作用、HD、ECMO、高齡、黏膜炎、低 BMI 等。</p>
+
+            <h3 class="id-subhead" style="margin-top: 20px;">High-Dose Methotrexate (≥ 500 mg/m²) 監測時程</h3>
+            <div class="id-mini-card searchable-item">
+              <ul class="guideline-list">
+                <li><strong>先決條件：</strong>維持尿液 <strong>pH ≥ 7</strong>。</li>
+                <li><strong>監測切點（Check MTX since Day 3）：</strong>24h Gate <code>&lt; 5 μM</code> → <strong>48h Gate <code>&lt; 0.1 μM</code>（Rescue 關鍵決策點）</strong> → 72h Gate <code>&lt; 0.05 μM</code>（持續追蹤至 <strong>&lt; 0.05 μM</strong>）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Special TDM Orders -->
+        <div class="tab-panel" id="tab-tdm-orders">
+          <div class="id-tab-inner">
+            <h3 class="id-subhead">院內特殊 TDM 醫令開立（Toxicology TDM → TDM(I), Antibiotics）</h3>
+            <div class="id-grid-3">
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">000R5042 [自費] Antifungal level</div>
+                <ul class="guideline-list">
+                  <li><strong>選項（看清楚勿點錯）：</strong>Vfend (Voriconazole)、Posanol (Posaconazole)、Cresemba (Isavuconazole)、Sporanox (Itraconazole) trough level。</li>
+                  <li><strong>收檢／報告：</strong><strong>每週三中午前截止收檢</strong>，每週四下午發報告。</li>
+                  <li><strong>同意書：</strong>KM 文件 <code>91803</code>；疑問洽分機 <strong>288879</strong>。</li>
+                </ul>
+              </div>
+
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">000R5040 [自費] Antibiotics plasma conc.</div>
+                <ul class="guideline-list">
+                  <li><strong>選項：</strong>Piperacillin、Meropenem、Cefepime、Levofloxacin、Linezolid。</li>
+                  <li><strong>適用對象（測 Trough）：</strong>Critically ill、AKI、CVVH、Augmented renal clearance (ARC)、Extreme BW、Side effect。</li>
+                  <li><strong>收檢／報告：</strong><strong>每週二中午 12:00 截止收檢</strong>（逾期延下週），每週三下午發報告。KM <code>13065</code>。</li>
+                </ul>
+              </div>
+
+              <div class="id-mini-card searchable-item">
+                <div class="id-mini-title">000P3322 Teicoplanin TDM</div>
+                <ul class="guideline-list">
+                  <li><strong>適用對象（測 Trough）：</strong>嚴重感染、腎功能異常、體重極端、燒傷、低白蛋白血症。</li>
+                  <li><strong>注意事項：</strong>檢驗時請同時填寫繳交「<strong>太古盤寧 (Teicoplanin) 藥物濃度檢驗說明暨同意書</strong>」。</li>
+                </ul>
               </div>
             </div>
           </div>
