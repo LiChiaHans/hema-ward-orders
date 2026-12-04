@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261130c" />
+  <link rel="stylesheet" href="styles.css?v=20261204" />
 </head>
 <body>
   <header class="site-header">
@@ -68,18 +68,38 @@
   </header>
 
   <nav class="section-nav" aria-label="章節顯示切換">
-    <div class="container nav-pills" id="nav-pills">
-      <button id="toggle-all-sections" class="nav-pill nav-pill-master active" type="button" aria-pressed="true">開啟/關閉全部</button>
-      <button class="nav-pill active" data-target="sec-common" type="button" aria-pressed="true">常用處方</button>
-      <button class="nav-pill active" data-target="sec-nv" type="button" aria-pressed="true">突破性止吐</button>
-      <button class="nav-pill active" data-target="sec-admission" type="button" aria-pressed="true">入院常用 &amp; TDM</button>
-      <button class="nav-pill active" data-target="sec-ribavirin" type="button" aria-pressed="true">Ribavirin (RSV)</button>
-      <button class="nav-pill active" data-target="sec-cri" type="button" aria-pressed="true">CRBSI &amp; Lock therapy</button>
-      <button class="nav-pill active" data-target="sec-templates" type="button" aria-pressed="true">Posaconazole照會 &amp; 診斷書模板</button>
-      <button class="nav-pill active" data-target="sec-id-guide" type="button" aria-pressed="true">血液腫瘤感染指引 (ID)</button>
-      <button class="nav-pill active" data-target="sec-tpn" type="button" aria-pressed="true">TPN</button>
-      <button class="nav-pill active" data-target="sec-tdm" type="button" aria-pressed="true">TDM</button>
-      <button class="nav-pill active" data-target="sec-pdf-viewer" type="button" aria-pressed="true">簡報閱覽器 (PDF)</button>
+    <div class="container nav-pills-wrap" id="nav-pills">
+      <div class="nav-master-row">
+        <button id="toggle-all-sections" class="nav-pill nav-pill-master active" type="button" aria-pressed="true">開啟/關閉全部</button>
+        <span class="nav-hint">可多選同時開啟多個章節</span>
+      </div>
+      <div class="nav-groups">
+        <div class="nav-group" data-cat="ward">
+          <span class="nav-group-label">日常與處方</span>
+          <button class="nav-pill active" data-target="sec-ward-routine" type="button" aria-pressed="true">病房常規 &amp; 輸血</button>
+          <button class="nav-pill active" data-target="sec-common" type="button" aria-pressed="true">常用處方 &amp; 止吐</button>
+          <button class="nav-pill active" data-target="sec-chemo-proc" type="button" aria-pressed="true">化療 &amp; 檢查處置</button>
+          <button class="nav-pill active" data-target="sec-admission" type="button" aria-pressed="true">入院常用 &amp; 模板</button>
+        </div>
+        <div class="nav-group" data-cat="id">
+          <span class="nav-group-label">感染與急症</span>
+          <button class="nav-pill active" data-target="sec-id-guide" type="button" aria-pressed="true">值班急症 &amp; 感染指引</button>
+          <button class="nav-pill active" data-target="sec-cri" type="button" aria-pressed="true">CRBSI &amp; Lock therapy</button>
+          <button class="nav-pill active" data-target="sec-ribavirin" type="button" aria-pressed="true">Ribavirin (RSV)</button>
+        </div>
+        <div class="nav-group" data-cat="transplant">
+          <span class="nav-group-label">移植與細胞治療</span>
+          <button class="nav-pill active" data-target="sec-gvhd" type="button" aria-pressed="true">GVHD</button>
+          <button class="nav-pill active" data-target="sec-cart-bsab" type="button" aria-pressed="true">CAR-T &amp; 雙特異性抗體</button>
+        </div>
+        <div class="nav-group" data-cat="ref">
+          <span class="nav-group-label">營養・TDM・疾病</span>
+          <button class="nav-pill active" data-target="sec-tpn" type="button" aria-pressed="true">TPN</button>
+          <button class="nav-pill active" data-target="sec-tdm" type="button" aria-pressed="true">TDM</button>
+          <button class="nav-pill active" data-target="sec-diseases" type="button" aria-pressed="true">疾病個論</button>
+          <button class="nav-pill active" data-target="sec-pdf-viewer" type="button" aria-pressed="true">TPN/TDM 簡報 (PDF)</button>
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -94,127 +114,242 @@
       <button id="reset-search-btn" class="btn-link" type="button">顯示全部</button>
     </div>
 
-    <!-- 1. 病房常用處方 -->
+    <!-- 1. 病房常規 & 輸血 -->
+    <section class="content-section" id="sec-ward-routine">
+      <div class="section-header" data-cat="ward">
+        <div>
+          <h2>病房常規 &amp; 輸血指引</h2>
+          <p>整理自 Orientation Brochure v2024：日常查房、抽血與出院流程、腫六點、輸血目標與異體移植 ABO 血型對照</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="tabs-bar" role="tablist" aria-label="病房常規與輸血分頁">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-wr-routine" type="button">病房常規 &amp; 縮寫</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-wr-transfusion" type="button">輸血指引 &amp; 血品選擇</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-wr-abo" type="button">異體移植 ABO 血型對照表</button>
+        </div>
+        <div class="tab-panel active" id="tab-wr-routine"></div>
+        <div class="tab-panel" id="tab-wr-transfusion"></div>
+        <div class="tab-panel" id="tab-wr-abo"></div>
+      </div>
+    </section>
+
+    <!-- 2. 病房常用處方 & 突破性止吐 -->
     <section class="content-section" id="sec-common">
-      <div class="section-header">
+      <div class="section-header" data-cat="ward">
         <div>
-          <h2>病房常用處方</h2>
-          <p>局部照護、口腔黏膜炎、止嗝、輸血前給藥、管路 Lock 與白血球生長激素</p>
-        </div>
-        <div class="filter-chips" id="common-filter">
-          <button class="chip active" data-cat="all" type="button">全部</button>
-          <button class="chip" data-cat="hemorrhoid" type="button">痔瘡</button>
-          <button class="chip" data-cat="oral" type="button">口腔/漱口</button>
-          <button class="chip" data-cat="symptom" type="button">止嗝/輸血</button>
-          <button class="chip" data-cat="lock" type="button">管路 LOCK</button>
-          <button class="chip" data-cat="gcsf" type="button">G-CSF</button>
+          <h2>病房常用處方 &amp; 突破性止吐</h2>
+          <p>局部照護、口腔黏膜炎、止嗝、輸血前給藥、管路 Lock、G-CSF 與突破性噁心嘔吐救援藥物</p>
         </div>
       </div>
 
       <div class="table-card">
-        <div class="table-wrap">
-          <table class="clinical-table" id="common-orders-table">
-            <thead>
-              <tr>
-                <th style="width: 15%">適應症</th>
-                <th style="width: 11%">分類</th>
-                <th style="width: 40%">商品名與備註</th>
-                <th style="width: 34%">開方 / 特殊醫囑</th>
-              </tr>
-            </thead>
-            <tbody id="common-orders-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Breakthrough Nausea and Vomiting -->
-    <section class="content-section" id="sec-nv">
-      <div class="section-header">
-        <div>
-          <h2>突破性噁心嘔吐（Breakthrough Nausea &amp; Vomiting）</h2>
-          <p>止吐針劑與口溶／口服救援藥物；標示 <span class="badge badge-selfpay">自費$</span> 者請先與病人說明自費費用</p>
-        </div>
-      </div>
-
-      <div class="table-card">
-        <div class="table-wrap">
-          <table class="clinical-table">
-            <thead>
-              <tr>
-                <th style="width: 13%">劑型</th>
-                <th style="width: 12%">給付</th>
-                <th style="width: 41%">商品名與注意事項</th>
-                <th style="width: 34%">開方 / 特殊醫囑</th>
-              </tr>
-            </thead>
-            <tbody id="nv-orders-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. 入院常用 & TDM -->
-    <section class="content-section" id="sec-admission">
-      <div class="section-header">
-        <div>
-          <h2>入院常用醫令 &amp; 藥物濃度監測（TDM）</h2>
-          <p>入院常規篩檢注意事項與免疫抑制劑、Methotrexate、抗黴菌藥物血中濃度開立途徑</p>
-        </div>
-      </div>
-
-      <div class="grid-2-adm">
-        <div class="card">
-          <div class="card-title-bar">
-            <h3>入院常用醫令</h3>
-            <span class="badge badge-info">Admission Routine</span>
-          </div>
-          <div class="adm-list" id="admission-list"></div>
+        <div class="tabs-bar" role="tablist" aria-label="常用處方與止吐分頁">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-common-orders" type="button">病房常用處方</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-nv-orders" type="button">突破性噁心嘔吐 (N/V)</button>
         </div>
 
-        <div class="card">
-          <div class="card-title-bar">
-            <h3>藥物濃度監測（TDM）</h3>
-            <span class="badge badge-teal">Toxicology TDM</span>
+        <div class="tab-panel active" id="tab-common-orders">
+          <div class="subfilter-bar">
+            <div class="filter-chips" id="common-filter">
+              <button class="chip active" data-cat="all" type="button">全部</button>
+              <button class="chip" data-cat="hemorrhoid" type="button">痔瘡</button>
+              <button class="chip" data-cat="oral" type="button">口腔/漱口</button>
+              <button class="chip" data-cat="symptom" type="button">止嗝/輸血</button>
+              <button class="chip" data-cat="lock" type="button">管路 LOCK</button>
+              <button class="chip" data-cat="gcsf" type="button">G-CSF</button>
+            </div>
           </div>
           <div class="table-wrap">
-            <table class="clinical-table compact">
+            <table class="clinical-table" id="common-orders-table">
               <thead>
                 <tr>
-                  <th style="width: 28%">檢驗醫令</th>
-                  <th style="width: 34%">抽血時間與規則</th>
-                  <th style="width: 38%">開立途徑</th>
+                  <th style="width: 15%">適應症</th>
+                  <th style="width: 11%">分類</th>
+                  <th style="width: 40%">商品名與備註</th>
+                  <th style="width: 34%">開方 / 特殊醫囑</th>
                 </tr>
               </thead>
-              <tbody id="tdm-body"></tbody>
+              <tbody id="common-orders-body"></tbody>
             </table>
           </div>
+        </div>
 
-          <div class="callout callout-info" style="margin-top: 14px;">
-            <div class="callout-title">
-              <span>[自費] Antifungal Level 開立細項（醫令碼：<code>000R5042</code>）</span>
-            </div>
-            <ul class="callout-list">
-              <li><strong>系統路徑：</strong>診療醫令 → 檢驗 → <code>Toxicology TDM(毒物學與藥物檢測)</code> → <code>TDM(I), Antibiotics(藥物檢測(抗生素))</code> → 勾選 <strong>[自費] antifungal level 總院</strong>（亦可於右上角直接搜尋 <code>antifungal</code>）。</li>
-              <li><strong>血中抗黴菌藥物（請確實勾選其中一項）：</strong>
-                <div class="pill-list">
-                  <span class="drug-pill">voriconazole trough level</span>
-                  <span class="drug-pill">itraconazole trough level</span>
-                  <span class="drug-pill">isavuconazole trough level</span>
-                  <span class="drug-pill">posaconazole trough level</span>
-                </div>
-              </li>
-              <li><strong>收檢與報告時間：</strong>每週三中午前截止收檢（每週只上機一次），每週四下午發報告；建議給藥前抽血。</li>
-              <li><strong>同意書與聯絡：</strong>院內 KM 文件 ID <code>91803</code>（<code>km.ntuh.gov.tw/km/readdocument.aspx?documentId=91803</code>）；有疑問請洽分機 <strong>288879</strong>。</li>
-            </ul>
+        <div class="tab-panel" id="tab-nv-orders">
+          <div class="subfilter-bar">
+            <span class="muted-note">標示 <span class="badge badge-selfpay">自費$</span> 者請先與病人說明自費費用</span>
+          </div>
+          <div class="table-wrap">
+            <table class="clinical-table">
+              <thead>
+                <tr>
+                  <th style="width: 13%">劑型</th>
+                  <th style="width: 12%">給付</th>
+                  <th style="width: 41%">商品名與注意事項</th>
+                  <th style="width: 34%">開方 / 特殊醫囑</th>
+                </tr>
+              </thead>
+              <tbody id="nv-orders-body"></tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Ribavirin for RSV -->
+    <!-- 3. 化療 & 檢查處置 -->
+    <section class="content-section" id="sec-chemo-proc">
+      <div class="section-header" data-cat="ward">
+        <div>
+          <h2>化療 &amp; 檢查處置</h2>
+          <p>化療開方、B/C 肝預防 (APASL 2021)、口腔黏膜炎照護、骨髓檢查、腰椎穿刺/TIT、CVC 與 HLA-typing</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="tabs-bar" role="tablist" aria-label="化療與檢查處置分頁">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-cp-chemo" type="button">化療開方 &amp; HBV 預防</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-cp-mucositis" type="button">化療副作用 &amp; 口腔黏膜炎</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-cp-bm" type="button">骨髓檢查 (BM Study)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-cp-proc" type="button">侵入性處置 &amp; HLA-typing</button>
+        </div>
+        <div class="tab-panel active" id="tab-cp-chemo"></div>
+        <div class="tab-panel" id="tab-cp-mucositis"></div>
+        <div class="tab-panel" id="tab-cp-bm"></div>
+        <div class="tab-panel" id="tab-cp-proc"></div>
+      </div>
+    </section>
+
+    <!-- 4. 入院常用、TDM 路徑 & 常用模板 -->
+    <section class="content-section" id="sec-admission">
+      <div class="section-header" data-cat="ward">
+        <div>
+          <h2>入院常用醫令、TDM 路徑 &amp; 常用模板</h2>
+          <p>入院常規篩檢、TDM 醫令開立路徑、Posaconazole 預防性投藥照會與移植後診斷書模板</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="tabs-bar" role="tablist" aria-label="入院常用與模板分頁">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-adm-routine" type="button">入院常用 &amp; TDM 開立路徑</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-adm-templates" type="button">Posaconazole 照會 &amp; 診斷書模板</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-adm-routine">
+          <div class="id-tab-inner">
+            <div class="grid-2-adm">
+              <div>
+                <h3 class="id-subhead">入院常用醫令</h3>
+                <div class="adm-list" id="admission-list"></div>
+              </div>
+
+              <div>
+                <h3 class="id-subhead">藥物濃度監測（TDM）開立途徑</h3>
+                <div class="table-wrap">
+                  <table class="clinical-table compact">
+                    <thead>
+                      <tr>
+                        <th style="width: 28%">檢驗醫令</th>
+                        <th style="width: 34%">抽血時間與規則</th>
+                        <th style="width: 38%">開立途徑</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tdm-body"></tbody>
+                  </table>
+                </div>
+
+                <div class="callout callout-info" style="margin-top: 14px;">
+                  <div class="callout-title">
+                    <span>[自費] Antifungal Level 開立細項（醫令碼：<code>000R5042</code>）</span>
+                  </div>
+                  <ul class="callout-list">
+                    <li><strong>系統路徑：</strong>診療醫令 → 檢驗 → <code>Toxicology TDM(毒物學與藥物檢測)</code> → <code>TDM(I), Antibiotics(藥物檢測(抗生素))</code> → 勾選 <strong>[自費] antifungal level 總院</strong>（亦可於右上角直接搜尋 <code>antifungal</code>）。</li>
+                    <li><strong>血中抗黴菌藥物（請確實勾選其中一項）：</strong>
+                      <div class="pill-list">
+                        <span class="drug-pill">voriconazole trough level</span>
+                        <span class="drug-pill">itraconazole trough level</span>
+                        <span class="drug-pill">isavuconazole trough level</span>
+                        <span class="drug-pill">posaconazole trough level</span>
+                      </div>
+                    </li>
+                    <li><strong>收檢與報告時間：</strong>每週三中午前截止收檢（每週只上機一次），每週四下午發報告；建議給藥前抽血。</li>
+                    <li><strong>同意書與聯絡：</strong>院內 KM 文件 ID <code>91803</code>（<code>km.ntuh.gov.tw/km/readdocument.aspx?documentId=91803</code>）；有疑問請洽分機 <strong>288879</strong>。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-adm-templates">
+          <div class="id-tab-inner">
+            <div class="templates-stack">
+              <div class="id-mini-card searchable-item">
+                <div class="card-title-bar">
+                  <h3>Posaconazole Prophylaxis 照會模板</h3>
+                  <span class="badge badge-info">ID Consult Template</span>
+                </div>
+                <div class="callout callout-amber" style="margin-bottom: 12px;">
+                  <strong>提醒：</strong>病人如有預防性投藥的需求，請先留檢並排除 <strong>active invasive fungal infection (IFI)</strong>。
+                </div>
+                <pre class="template-pre">[Current ID problem]
+For posaconazole prophylaxis.
+
+[Host factor]
+Disease status: AML/MDS/GVHD
+(ALL/lymphoma不行，lymphoma transformation into AML可以)
+Fresh AML 1st induction / AML 1st relapse (健保給付兩次)
+Recent chemotherapy: I2A5 / I3A7 (或是比這強的regimen)
+Neutropenia/duration (ANC&lt; 500 for &gt;10 days): 
+Immunosuppressant/Steroid/T-cell suppressor: 
+GVHD: 
+Environmental exposure: 居住地/園藝/務農/寵物/芳香精油/居家裝修
+TOCC: 三月內出國或島內旅遊/職業/家中其他成員近期生病/TB history
+Others: HBV s/p entecavir with mutation, now under TDF
+
+[Important PE]
+No oral thrush, no new skin lesion, no murmur
+Left lateral lower lung crackles, dullness on percussion
+No neck or inguinal LAP
+
+[Clinical factor] 排除active IFI
+Sinusitis/Rhinorrhea/Nasal stuffiness : 
+Cough/Sputum: 
+Paranasal sinus X-ray: 必要
+CXR: 必要
+H&amp;N CT: 如懷疑sinusitis需安排電腦斷層
+HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
+
+[Mycological factor]
+• Previous fungal culture
+• Aspergillus Ag
+• Cryptococcal Ag
+• Sputum fungus culture
+• Throat and nasal fungal swab
+• Sputum AFS×3 + TB PCR</pre>
+              </div>
+
+              <div class="id-mini-card searchable-item">
+                <div class="card-title-bar">
+                  <h3>移植後病人診斷書模板</h3>
+                  <span class="badge badge-teal">Medical Certificate</span>
+                </div>
+                <div class="cert-block">
+                  <div class="cert-label">診斷</div>
+                  <div class="cert-value">骨髓化生不良症候群，異體周邊血液造血幹細胞移植術後</div>
+                </div>
+                <div class="cert-block" style="margin-top: 12px;">
+                  <div class="cert-label">醫師囑言／病程摘要</div>
+                  <div class="cert-value">病患因上述原因，於民國112年04月28日至本院骨髓移植病房住院，於民國112年04月30日至民國112年05月01日接受靜脈注射化學藥物治療，於民國112年05月02日全身放射線照射治療，於民國112年05月03日接受異體周邊血液造血幹細胞移植，於民國112年05月06日至民國112年05月07日接受靜脈注射化學藥物治療，於民國112年05月24日出院，出院後宜持續於門診追蹤治療。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Ribavirin for RSV -->
     <section class="content-section" id="sec-ribavirin">
-      <div class="section-header">
+      <div class="section-header" data-cat="id">
         <div>
           <h2>Ribavirin for RSV 劑量指引</h2>
           <p>依實際總體重（Total Body Weight）與腎功能／透析模式給藥 · 來源：<a href="https://idmp.ucsf.edu/content/ribavirin" target="_blank" rel="noopener noreferrer" class="ext-link">UCSF IDMP Ribavirin Dosing ↗</a></p>
@@ -327,9 +462,9 @@
       </div>
     </section>
 
-    <!-- 5. CRBSI & Lock therapy（整合 ALT 使用建議、CRI 流程與常用 Lock 泡法） -->
+    <!-- 6. CRBSI & Lock therapy（整合 ALT 使用建議、CRI 流程與常用 Lock 泡法） -->
     <section class="content-section" id="sec-cri">
-      <div class="section-header">
+      <div class="section-header" data-cat="id">
         <div>
           <h2>CRBSI &amp; Lock therapy</h2>
           <p>國立臺灣大學醫學院附設醫院 內科部感染科、藥劑部（文件編號 <code>15660-2-000004</code> · 版次 1 · 檢視日期 2026/03/11）</p>
@@ -644,96 +779,21 @@
       </div>
     </section>
 
-    <!-- 7. 照會與診斷書模板 -->
-    <section class="content-section" id="sec-templates">
-      <div class="section-header">
-        <div>
-          <h2>Posaconazole照會 &amp; 診斷書模板</h2>
-          <p>Posaconazole 預防性投藥感染科照會格式，以及異體造血幹細胞移植術後診斷書範例</p>
-        </div>
-      </div>
-
-      <div class="templates-stack">
-        <!-- Posaconazole prophylaxis 照會模板 -->
-        <div class="card searchable-item">
-          <div class="card-title-bar">
-            <h3>Posaconazole Prophylaxis 照會模板</h3>
-            <span class="badge badge-info">ID Consult Template</span>
-          </div>
-
-          <div class="callout callout-amber" style="margin-bottom: 14px;">
-            <strong>提醒：</strong>病人如有預防性投藥的需求，請先留檢並排除 <strong>active invasive fungal infection (IFI)</strong>。
-          </div>
-
-          <pre class="template-pre">[Current ID problem]
-For posaconazole prophylaxis.
-
-[Host factor]
-Disease status: AML/MDS/GVHD
-(ALL/lymphoma不行，lymphoma transformation into AML可以)
-Fresh AML 1st induction / AML 1st relapse (健保給付兩次)
-Recent chemotherapy: I2A5 / I3A7 (或是比這強的regimen)
-Neutropenia/duration (ANC&lt; 500 for &gt;10 days): 
-Immunosuppressant/Steroid/T-cell suppressor: 
-GVHD: 
-Environmental exposure: 居住地/園藝/務農/寵物/芳香精油/居家裝修
-TOCC: 三月內出國或島內旅遊/職業/家中其他成員近期生病/TB history
-Others: HBV s/p entecavir with mutation, now under TDF
-
-[Important PE]
-No oral thrush, no new skin lesion, no murmur
-Left lateral lower lung crackles, dullness on percussion
-No neck or inguinal LAP
-
-[Clinical factor] 排除active IFI
-Sinusitis/Rhinorrhea/Nasal stuffiness : 
-Cough/Sputum: 
-Paranasal sinus X-ray: 必要
-CXR: 必要
-H&amp;N CT: 如懷疑sinusitis需安排電腦斷層
-HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
-
-[Mycological factor]
-• Previous fungal culture
-• Aspergillus Ag
-• Cryptococcal Ag
-• Sputum fungus culture
-• Throat and nasal fungal swab
-• Sputum AFS×3 + TB PCR</pre>
-        </div>
-
-        <!-- 移植後病人診斷書模板 -->
-        <div class="card searchable-item">
-          <div class="card-title-bar">
-            <h3>移植後病人診斷書模板</h3>
-            <span class="badge badge-teal">Medical Certificate</span>
-          </div>
-
-          <div class="cert-block">
-            <div class="cert-label">診斷</div>
-            <div class="cert-value">骨髓化生不良症候群，異體周邊血液造血幹細胞移植術後</div>
-          </div>
-
-          <div class="cert-block" style="margin-top: 12px;">
-            <div class="cert-label">醫師囑言／病程摘要</div>
-            <div class="cert-value">病患因上述原因，於民國112年04月28日至本院骨髓移植病房住院，於民國112年04月30日至民國112年05月01日接受靜脈注射化學藥物治療，於民國112年05月02日全身放射線照射治療，於民國112年05月03日接受異體周邊血液造血幹細胞移植，於民國112年05月06日至民國112年05月07日接受靜脈注射化學藥物治療，於民國112年05月24日出院，出院後宜持續於門診追蹤治療。</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. 血液腫瘤感染指引 (ID) -->
+    <!-- 7. 值班急症 & 血液腫瘤感染指引 (ID) -->
     <section class="content-section" id="sec-id-guide">
-      <div class="section-header">
+      <div class="section-header" data-cat="id">
         <div>
-          <h2>血液腫瘤感染指引（Infections in Hematologic Malignancy）</h2>
-          <p>整理自 ID Fellow 謝仁哲醫師簡報：宿主免疫缺陷、疑似感染 Work-up、細菌／黴菌治療與照會 ID 原則</p>
+          <h2>值班急症 &amp; 血液腫瘤感染指引（Duty Survival &amp; ID Guide）</h2>
+          <p>整合 Orientation Brochure 值班急症 (FN/PCP/AmB/電解質) 與 ID Fellow 謝仁哲醫師《Infections in Hematologic Malignancy》</p>
         </div>
       </div>
 
       <div class="table-card">
-        <div class="tabs-bar" role="tablist" aria-label="血液腫瘤感染指引分頁">
-          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-id-overview" type="button">
+        <div class="tabs-bar" role="tablist" aria-label="值班急症與感染指引分頁">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-id-duty" type="button">
+            0. 值班急症 (FN / PCP / AmB / 電解質)
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-id-overview" type="button">
             1. 免疫缺陷與 HSCT 時序
           </button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-id-workup" type="button">
@@ -747,8 +807,11 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
           </button>
         </div>
 
+        <!-- Tab 0: 值班急症 Duty Survival -->
+        <div class="tab-panel active" id="tab-id-duty"></div>
+
         <!-- Tab 1: Part 1 Overview -->
-        <div class="tab-panel active" id="tab-id-overview">
+        <div class="tab-panel" id="tab-id-overview">
           <div class="id-tab-inner">
             <h3 class="id-subhead">思考感染的四個核心面向（Host · Pathogen · Focus · Antibiotic）</h3>
             <div class="id-grid-4">
@@ -1286,7 +1349,7 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
 
     <!-- 8. TPN (Parenteral Nutrition) -->
     <section class="content-section" id="sec-tpn">
-      <div class="section-header">
+      <div class="section-header" data-cat="ref">
         <div>
           <h2>TPN（靜脈營養 Parenteral Nutrition）</h2>
           <p>整理自 2026/09/21 血液科教學晨會（林星羽 藥師）：NRS 2002、PPN vs TPN、熱量與三大營養素計算、院內開方與併發症處置</p>
@@ -1585,7 +1648,7 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
 
     <!-- 9. TDM (Therapeutic Drug Monitoring) -->
     <section class="content-section" id="sec-tdm">
-      <div class="section-header">
+      <div class="section-header" data-cat="ref">
         <div>
           <h2>TDM（藥物血中濃度監測 Therapeutic Drug Monitoring）</h2>
           <p>整理自 2026/09/21 血液科教學晨會（林星羽 藥師）：PK 原則、院內抽血一覽表、Vancomycin / Aminoglycoside / Triazoles / HD-MTX 與特殊醫令</p>
@@ -1881,26 +1944,86 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
       </div>
     </section>
 
-    <!-- 10. 簡報閱覽器 (PDF Viewer) -->
-    <section class="content-section" id="sec-pdf-viewer">
-      <div class="section-header">
+    <!-- 8. GVHD -->
+    <section class="content-section" id="sec-gvhd">
+      <div class="section-header" data-cat="transplant">
         <div>
-          <h2>教學簡報閱覽器（PDF Slide Viewer）</h2>
-          <p>直接於網頁瀏覽完整簡報，支援上／下一頁切換、頁碼跳轉、縮放與重點章節快速標籤</p>
+          <h2>GVHD（移植物抗宿主疾病 Graft-versus-Host Disease）</h2>
+          <p>危險因子、Filipovich 分類、Acute GVHD 分期分級與 Chronic GVHD 器官評分對照</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="tabs-bar" role="tablist" aria-label="GVHD 分頁">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-gvhd" type="button">總覽 &amp; 分類</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-gvhd-acute" type="button">Acute GVHD 分期分級</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-gvhd-chronic" type="button">Chronic GVHD 分級與表現</button>
+        </div>
+        <div class="tab-panel active" id="tab-gvhd"></div>
+        <div class="tab-panel" id="tab-gvhd-acute"></div>
+        <div class="tab-panel" id="tab-gvhd-chronic"></div>
+      </div>
+    </section>
+
+    <!-- 9. CAR-T & 雙特異性抗體 -->
+    <section class="content-section" id="sec-cart-bsab">
+      <div class="section-header" data-cat="transplant">
+        <div>
+          <h2>CAR-T &amp; 雙特異性抗體 (Bispecific Antibodies)</h2>
+          <p>適應症、Washout period、CRS/ICANS/IEC-HS/ICAHT 處置、CAR-HEMATOTOX 與 BsAb 分級處理</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="tabs-bar" role="tablist" aria-label="CAR-T 與雙特異性抗體分頁">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-cb-cart" type="button">CAR-T 流程、Washout &amp; CRS/ICANS</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-cb-iechs" type="button">IEC-HS、ICAHT &amp; 感染/低 IgG</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-cb-bsab" type="button">Bispecific Antibodies (BsAb)</button>
+        </div>
+        <div class="tab-panel active" id="tab-cb-cart"></div>
+        <div class="tab-panel" id="tab-cb-iechs"></div>
+        <div class="tab-panel" id="tab-cb-bsab"></div>
+      </div>
+    </section>
+
+    <!-- 12. 疾病個論（大標籤＋8 個疾病小標籤） -->
+    <section class="content-section" id="sec-diseases">
+      <div class="section-header" data-cat="ref">
+        <div>
+          <h2>疾病個論（Hematologic Diseases）</h2>
+          <p>Flow Cytometry、診斷書寫規範，以及 AML、ALL、CML、MDS、NHL、CLL/SLL、Multiple Myeloma 核心分期與預後</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="tabs-bar" role="tablist" aria-label="常見疾病個論分頁">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-dis-flow" type="button">Flow &amp; 診斷寫法</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-dis-aml" type="button">AML</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-dis-all" type="button">ALL</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-dis-cml" type="button">CML</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-dis-mds" type="button">MDS</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-dis-nhl" type="button">Lymphoma (NHL)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-dis-cll" type="button">CLL / SLL</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-dis-mm" type="button">MM / Plasma Cell</button>
+        </div>
+        <div class="tab-panel active" id="tab-dis-flow"></div>
+        <div class="tab-panel" id="tab-dis-aml"></div>
+        <div class="tab-panel" id="tab-dis-all"></div>
+        <div class="tab-panel" id="tab-dis-cml"></div>
+        <div class="tab-panel" id="tab-dis-mds"></div>
+        <div class="tab-panel" id="tab-dis-nhl"></div>
+        <div class="tab-panel" id="tab-dis-cll"></div>
+        <div class="tab-panel" id="tab-dis-mm"></div>
+      </div>
+    </section>
+
+    <!-- 13. TPN / TDM 教學簡報閱覽器 (PDF Viewer) -->
+    <section class="content-section" id="sec-pdf-viewer">
+      <div class="section-header" data-cat="ref">
+        <div>
+          <h2>TPN / TDM 教學晨會簡報閱覽器（林星羽 藥師 · 60 頁）</h2>
+          <p>直接於網頁瀏覽完整 TPN / TDM 簡報，支援上／下一頁切換、頁碼跳轉、縮放與重點章節快速標籤</p>
         </div>
       </div>
 
       <div class="card pdf-viewer-card">
-        <!-- 簡報切換 -->
-        <div class="pdf-doc-switcher" id="pdf-doc-switcher">
-          <button class="pdf-doc-btn active" data-doc="id" type="button">
-            血液腫瘤感染指引（ID 謝仁哲 · 72 頁）
-          </button>
-          <button class="pdf-doc-btn" data-doc="tpn" type="button">
-            TPN / TDM 教學晨會（林星羽 藥師 · 60 頁）
-          </button>
-        </div>
-
         <!-- 重點標籤（Bookmarks） -->
         <div class="pdf-bookmarks-wrap">
           <span class="pdf-bookmarks-label">重點標籤：</span>
@@ -1923,7 +2046,7 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
             <button id="pdf-zoom-out" class="pdf-ctrl-btn" type="button" title="縮小">−</button>
             <button id="pdf-zoom-fit" class="pdf-ctrl-btn" type="button" title="符合寬度">符合寬度</button>
             <button id="pdf-zoom-in" class="pdf-ctrl-btn" type="button" title="放大">＋</button>
-            <a id="pdf-open-raw" class="pdf-ctrl-btn pdf-raw-link" href="pdfs/id-hematologic-malignancy.pdf" target="_blank" rel="noopener noreferrer">另開 PDF ↗</a>
+            <a id="pdf-open-raw" class="pdf-ctrl-btn pdf-raw-link" href="pdfs/tpn-and-tdm.pdf" target="_blank" rel="noopener noreferrer">另開 PDF ↗</a>
           </div>
         </div>
 
@@ -1936,15 +2059,18 @@ HRCT: 如懷疑黴菌性肺炎需安排電腦斷層
     </section>
   </main>
 
+  <button id="back-to-top" class="back-to-top hidden" type="button" title="回到頂部" aria-label="回到頂部">↑</button>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>血液科病房 Survival Guide · 僅供院內醫療人員臨床參考，實際開立請依病人腎功能、血小板與院內最新藥品規格確認</p>
-      <p><a href="https://lichiahans.github.io/hematology-portal/" class="ext-link">返回血液科臨床資源入口網</a> · 2026.11</p>
+      <p><a href="https://lichiahans.github.io/hematology-portal/" class="ext-link">返回血液科臨床資源入口網</a> · 2026.12</p>
     </div>
   </footer>
 
   <script src="vendor/pdfjs/pdf.min.js"></script>
-  <script src="data.js?v=20261130c"></script>
-  <script src="app.js?v=20261130d"></script>
+  <script src="data.js?v=20261204"></script>
+  <script src="orientation.js?v=20261204"></script>
+  <script src="app.js?v=20261204"></script>
 </body>
 </html>

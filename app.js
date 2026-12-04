@@ -265,6 +265,7 @@
       const rows = document.querySelectorAll(".searchable-row, .searchable-item");
       if (!q) {
         rows.forEach((el) => el.classList.remove("search-hidden"));
+        document.querySelectorAll(".tab-btn.has-search-hit").forEach((b) => b.classList.remove("has-search-hit"));
         summary.classList.add("hidden");
         renderCommonOrders();
         if (window._syncSectionVisibility) window._syncSectionVisibility();
@@ -278,6 +279,33 @@
         const hit = el.textContent.toLowerCase().includes(q);
         el.classList.toggle("search-hidden", !hit);
         if (hit) matches++;
+      });
+
+      document.querySelectorAll(".table-card").forEach((card) => {
+        const tabBtns = Array.from(card.querySelectorAll(".tabs-bar .tab-btn"));
+        const panels = Array.from(card.querySelectorAll(".tab-panel"));
+        if (!tabBtns.length) return;
+
+        let firstHitTab = null;
+        let activeHasHit = false;
+        tabBtns.forEach((btn) => {
+          const panel = card.querySelector(`#${btn.dataset.tab}`);
+          const hitInPanel = panel && panel.querySelector(".searchable-row:not(.search-hidden), .searchable-item:not(.search-hidden)");
+          btn.classList.toggle("has-search-hit", Boolean(hitInPanel));
+          if (hitInPanel) {
+            if (!firstHitTab) firstHitTab = btn.dataset.tab;
+            if (btn.classList.contains("active")) activeHasHit = true;
+          }
+        });
+
+        if (firstHitTab && !activeHasHit) {
+          tabBtns.forEach((b) => {
+            const on = b.dataset.tab === firstHitTab;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          panels.forEach((p) => p.classList.toggle("active", p.id === firstHitTab));
+        }
       });
 
       document.querySelectorAll(".content-section").forEach((sec) => {
@@ -414,7 +442,7 @@
     sync();
   }
 
-  // PDF Slide Viewer (PDF.js)
+  // PDF Slide Viewer (PDF.js — TPN / TDM 教學晨會簡報)
   function setupPdfViewer() {
     const canvas = document.getElementById("pdf-canvas");
     const stage = document.getElementById("pdf-stage");
@@ -428,64 +456,35 @@
     const zoomFitBtn = document.getElementById("pdf-zoom-fit");
     const rawLink = document.getElementById("pdf-open-raw");
     const bookmarksEl = document.getElementById("pdf-bookmarks");
-    const switcher = document.getElementById("pdf-doc-switcher");
     if (!canvas || !stage) return;
 
-    const PDF_DOCS = {
-      id: {
-        url: "pdfs/id-hematologic-malignancy.pdf",
-        bookmarks: [
-          { label: "感染四面向", page: 3 },
-          { label: "免疫機轉總覽", page: 4 },
-          { label: "HSCT 時序", page: 9 },
-          { label: "疑似感染處置", page: 12 },
-          { label: "Multiplex PCR", page: 16 },
-          { label: "mNGS", page: 20 },
-          { label: "Galactomannan", page: 21 },
-          { label: "藥敏加開醫令", page: 24 },
-          { label: "ESBL vs AmpC", page: 29 },
-          { label: "CRE 藥物圖譜", page: 36 },
-          { label: "NFGNB 治療", page: 38 },
-          { label: "GPC & VRE", page: 43 },
-          { label: "Candida", page: 50 },
-          { label: "Invasive Mold", page: 55 },
-          { label: "抗黴菌藥比較", page: 66 },
-          { label: "Posaconazole 給付", page: 67 },
-          { label: "照會 ID & 總結", page: 71 }
-        ]
-      },
-      tpn: {
-        url: "pdfs/tpn-and-tdm.pdf",
-        bookmarks: [
-          { label: "NRS 2002", page: 4 },
-          { label: "PPN vs TPN", page: 6 },
-          { label: "熱量估算", page: 9 },
-          { label: "Refeeding", page: 11 },
-          { label: "Protein", page: 13 },
-          { label: "Lipid", page: 16 },
-          { label: "Carbohydrate / GIR", page: 17 },
-          { label: "商業配方比較", page: 20 },
-          { label: "TPN 開方介面", page: 22 },
-          { label: "原料與電解質", page: 31 },
-          { label: "Cyclic vs Continuous", page: 37 },
-          { label: "計算步驟", page: 38 },
-          { label: "膽汁鬱積", page: 42 },
-          { label: "TDM 總論", page: 44 },
-          { label: "Vancomycin", page: 49 },
-          { label: "Aminoglycoside", page: 51 },
-          { label: "Triazoles", page: 54 },
-          { label: "HD-MTX", page: 57 },
-          { label: "院內抽血總表", page: 58 },
-          { label: "特殊 TDM 醫令", page: 59 }
-        ]
-      }
-    };
+    const PDF_URL = "pdfs/tpn-and-tdm.pdf";
+    const BOOKMARKS = [
+      { label: "NRS 2002", page: 4 },
+      { label: "PPN vs TPN", page: 6 },
+      { label: "熱量估算", page: 9 },
+      { label: "Refeeding", page: 11 },
+      { label: "Protein", page: 13 },
+      { label: "Lipid", page: 16 },
+      { label: "Carbohydrate / GIR", page: 17 },
+      { label: "商業配方比較", page: 20 },
+      { label: "TPN 開方介面", page: 22 },
+      { label: "原料與電解質", page: 31 },
+      { label: "Cyclic vs Continuous", page: 37 },
+      { label: "計算步驟", page: 38 },
+      { label: "膽汁鬱積", page: 42 },
+      { label: "TDM 總論", page: 44 },
+      { label: "Vancomycin", page: 49 },
+      { label: "Aminoglycoside", page: 51 },
+      { label: "Triazoles", page: 54 },
+      { label: "HD-MTX", page: 57 },
+      { label: "院內抽血總表", page: 58 },
+      { label: "特殊 TDM 醫令", page: 59 }
+    ];
 
-    const docCache = {};
-    let currentKey = "id";
     let pdfDoc = null;
     let currentPage = 1;
-    let scaleMode = "fit"; // "fit" or number
+    let scaleMode = "fit";
     let currentScale = 1.0;
     let renderTask = null;
 
@@ -494,8 +493,7 @@
     }
 
     function renderBookmarks() {
-      const bms = PDF_DOCS[currentKey].bookmarks;
-      bookmarksEl.innerHTML = bms
+      bookmarksEl.innerHTML = BOOKMARKS
         .map(
           (b) =>
             `<button class="pdf-bm-btn" type="button" data-page="${b.page}">${escapeHtml(b.label)} <span style="opacity:0.75">P.${b.page}</span></button>`
@@ -505,9 +503,8 @@
     }
 
     function highlightBookmark() {
-      const bms = PDF_DOCS[currentKey].bookmarks;
       let activePage = null;
-      for (const b of bms) {
+      for (const b of BOOKMARKS) {
         if (currentPage >= b.page) activePage = b.page;
       }
       bookmarksEl.querySelectorAll(".pdf-bm-btn").forEach((btn) => {
@@ -554,13 +551,8 @@
       }
     }
 
-    async function loadDoc(key, targetPage = 1) {
-      currentKey = key;
-      const meta = PDF_DOCS[key];
-      rawLink.href = meta.url;
-      switcher.querySelectorAll(".pdf-doc-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.doc === key);
-      });
+    async function loadDoc() {
+      if (rawLink) rawLink.href = PDF_URL;
       renderBookmarks();
 
       if (!window.pdfjsLib) {
@@ -569,33 +561,16 @@
         return;
       }
 
-      if (docCache[key]) {
-        pdfDoc = docCache[key];
-        pageCountEl.textContent = pdfDoc.numPages;
-        renderPage(targetPage);
-        return;
-      }
-
       loadingEl.textContent = "載入簡報檔案中...";
       loadingEl.classList.remove("hidden");
       try {
-        const doc = await window.pdfjsLib.getDocument(meta.url).promise;
-        docCache[key] = doc;
-        if (currentKey !== key) return;
-        pdfDoc = doc;
+        pdfDoc = await window.pdfjsLib.getDocument(PDF_URL).promise;
         pageCountEl.textContent = pdfDoc.numPages;
-        renderPage(targetPage);
+        renderPage(1);
       } catch {
         loadingEl.textContent = "無法載入簡報（本機預覽請用伺服器開啟，或點右上角「另開 PDF」）。";
       }
     }
-
-    switcher.addEventListener("click", (e) => {
-      const btn = e.target.closest(".pdf-doc-btn");
-      if (!btn) return;
-      scaleMode = "fit";
-      loadDoc(btn.dataset.doc, 1);
-    });
 
     bookmarksEl.addEventListener("click", (e) => {
       const btn = e.target.closest(".pdf-bm-btn");
@@ -642,7 +617,19 @@
       resizeTimer = setTimeout(() => renderPage(currentPage), 200);
     });
 
-    loadDoc("id", 1);
+    loadDoc();
+  }
+
+  // Back-to-top button
+  function setupBackToTop() {
+    const btn = document.getElementById("back-to-top");
+    if (!btn) return;
+    window.addEventListener("scroll", () => {
+      btn.classList.toggle("hidden", window.scrollY < 400);
+    }, { passive: true });
+    btn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   }
 
   // Theme Toggle
@@ -671,5 +658,6 @@
   setupTabs();
   setupSectionToggles();
   setupPdfViewer();
+  setupBackToTop();
   setupTheme();
 })();
